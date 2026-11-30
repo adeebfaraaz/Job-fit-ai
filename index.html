@@ -919,25 +919,29 @@ function improveSentence(sentence) {
 
 function findWeakSentences(text) {
 
- const sentences = text
+ const cleanedText = text
   .replace(/\r/g, "\n")
+  .replace(/[•●▪■]/g, "\n")
+  .replace(/([.!?])\s+(?=[A-Z])/g, "$1\n");
+
+ const sentences = cleanedText
   .split(/[\n]+/)
-  .map(item => item.trim())
+  .map(item => item.trim().replace(/^[\d.\-)\s]+/, ""))
   .filter(item =>
    item.length >= 12 &&
-   item.length <= 250
+   item.length <= 300
   );
 
  const weakPatterns = [
-  /^responsible for\b/i,
-  /^worked on\b/i,
-  /^helped\b/i,
-  /^assisted with\b/i,
-  /^involved in\b/i,
-  /^handled\b/i,
-  /^did\b/i,
-  /^duties included\b/i,
-  /^tasked with\b/i
+  /\bresponsible\s+for\b/i,
+  /\bworked\s+on\b/i,
+  /\bhelped\b/i,
+  /\bassisted\s+with\b/i,
+  /\binvolved\s+in\b/i,
+  /\bhandled\b/i,
+  /\bdid\b/i,
+  /\bduties\s+included\b/i,
+  /\btasked\s+with\b/i
  ];
 
  const results = [];
@@ -952,13 +956,14 @@ function findWeakSentences(text) {
 
    const improved = improveSentence(sentence);
 
-   if (improved !== sentence) {
-
+   if (
+    improved &&
+    improved.trim() !== sentence.trim()
+   ) {
     results.push({
      original: sentence,
      improved: improved
     });
-
    }
 
   }
@@ -968,7 +973,6 @@ function findWeakSentences(text) {
  return results.slice(0, 20);
 
 }
-
 
 // RESUME DOCTOR BUTTON
 
