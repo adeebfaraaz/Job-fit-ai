@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>JobFit AI | Smart Resume Analyzer</title>
+<title>JobFit AI - Resume Analyzer</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
@@ -17,7 +17,7 @@
 body {
  margin: 0;
  padding: 20px;
- background: #0b1120;
+ background: #101827;
  color: #ffffff;
  font-family: Arial, sans-serif;
 }
@@ -29,69 +29,71 @@ body {
 
 header {
  text-align: center;
- padding: 30px 10px;
+ padding: 25px 10px;
 }
 
-.logo {
+header h1 {
  font-size: 34px;
- font-weight: bold;
- color: #60a5fa;
+ margin-bottom: 10px;
+}
+
+header h1 span {
+ color: #38bdf8;
 }
 
 header p {
- color: #aab6ca;
+ color: #aab6c5;
  line-height: 1.6;
 }
 
 .card {
- background: #151f32;
- border: 1px solid #263650;
- border-radius: 14px;
+ background: #1d293b;
  padding: 22px;
- margin-bottom: 20px;
+ border-radius: 14px;
+ margin-bottom: 18px;
+ border: 1px solid #334155;
 }
 
 h2, h3 {
  margin-top: 0;
 }
 
+h3 {
+ color: #e2e8f0;
+}
+
 label {
  display: block;
- margin-bottom: 12px;
+ margin: 16px 0 9px;
  font-weight: bold;
 }
 
-input[type="file"],
-textarea {
+input, textarea {
  width: 100%;
  padding: 14px;
  border-radius: 8px;
- border: 1px solid #40516d;
- background: #0b1120;
+ border: 1px solid #475569;
+ background: #0f172a;
  color: white;
- margin-bottom: 20px;
+ font-size: 15px;
 }
 
 textarea {
  min-height: 190px;
  resize: vertical;
- line-height: 1.5;
 }
 
 button {
  width: 100%;
- padding: 16px;
+ padding: 15px;
+ margin-top: 20px;
  border: none;
- border-radius: 9px;
- background: #2563eb;
+ border-radius: 8px;
+ background: #0284c7;
  color: white;
- font-size: 16px;
+ font-size: 17px;
  font-weight: bold;
  cursor: pointer;
-}
-
-button:hover {
- background: #1d4ed8;
 }
 
 button:disabled {
@@ -102,8 +104,8 @@ button:disabled {
 .score {
  font-size: 55px;
  font-weight: bold;
+ color: #38bdf8;
  text-align: center;
- color: #60a5fa;
  margin: 15px;
 }
 
@@ -116,9 +118,13 @@ button:disabled {
 }
 
 .muted {
- color: #aab6ca;
- font-size: 13px;
+ color: #94a3b8;
+ font-size: 14px;
  line-height: 1.6;
+}
+
+.hidden {
+ display: none;
 }
 
 li {
@@ -126,15 +132,11 @@ li {
  line-height: 1.5;
 }
 
-.hidden {
- display: none;
-}
-
 footer {
  text-align: center;
- color: #77859c;
- font-size: 12px;
- padding: 20px;
+ color: #94a3b8;
+ font-size: 13px;
+ padding: 20px 5px;
 }
 
 </style>
@@ -146,53 +148,43 @@ footer {
 
 <header>
 
- <div class="logo">JobFit AI</div>
+<h1>JobFit <span>AI</span></h1>
 
- <h2>Find Your Job Fit. Improve Your Resume.</h2>
-
- <p>
- Upload your resume and paste a job description.
- Discover matching skills, missing keywords
- and opportunities to improve your resume.
- </p>
+<p>
+Understand your resume. Discover your strengths.
+Improve your chances of getting shortlisted.
+</p>
 
 </header>
 
 
 <div class="card">
 
- <h3>1. Upload Your Resume</h3>
+<h2>Resume Analyzer</h2>
 
- <label for="resume">Choose PDF Resume</label>
+<p class="muted">
+Upload your resume and paste a job description
+to understand how well your profile matches the role.
+</p>
 
- <input
-  type="file"
-  id="resume"
-  accept=".pdf,application/pdf"
- >
+<label for="resume">Upload Your Resume (PDF)</label>
 
- <p class="muted">
- PDF files only. Maximum file size: 5 MB.
- Your resume is processed in your browser.
- </p>
+<input
+ type="file"
+ id="resume"
+ accept=".pdf,application/pdf"
+>
 
-</div>
+<label for="job">Paste Job Description</label>
 
+<textarea
+ id="job"
+ placeholder="Paste the complete job description here..."
+></textarea>
 
-<div class="card">
-
- <h3>2. Paste Job Description</h3>
-
- <label for="job">Job Description</label>
-
- <textarea
-  id="job"
-  placeholder="Paste the complete job description here..."
- ></textarea>
-
- <button type="button" id="analyzeBtn">
-  Analyze My Resume →
- </button>
+<button id="analyzeBtn" type="button">
+Analyze My Resume →
+</button>
 
 </div>
 
@@ -201,7 +193,7 @@ footer {
 
 
 <footer>
- JobFit AI — Helping Everyone Move Forward in Their Career.
+JobFit AI — Career opportunities for everyone.
 </footer>
 
 </div>
@@ -209,14 +201,10 @@ footer {
 
 <script>
 
-// PDF.js configuration
+// PDF WORKER
 
-if (typeof pdfjsLib !== "undefined") {
-
- pdfjsLib.GlobalWorkerOptions.workerSrc =
-  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-}
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 
 // SKILLS DATABASE
@@ -257,19 +245,17 @@ const skills = [
 
 async function extractPDF(file) {
 
- if (typeof pdfjsLib === "undefined") {
-  throw new Error("PDF reader could not load. Check your internet connection and reload the page.");
- }
-
  const arrayBuffer = await file.arrayBuffer();
 
  const pdf = await pdfjsLib.getDocument({
-  data: new Uint8Array(arrayBuffer)
+  data: arrayBuffer
  }).promise;
 
  let fullText = "";
 
- for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+ for (let pageNumber = 1;
+      pageNumber <= pdf.numPages;
+      pageNumber++) {
 
   const page = await pdf.getPage(pageNumber);
 
@@ -288,22 +274,28 @@ async function extractPDF(file) {
 }
 
 
-// SAFE HTML OUTPUT
+// HTML SAFETY
 
-function escapeHTML(value) {
+function escapeHTML(text) {
 
- return String(value).replace(/[&<>"']/g, char => ({
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;"
- }[char]));
+ return String(text).replace(/[&<>"']/g, char => {
+
+  const entities = {
+   "&": "&amp;",
+   "<": "&lt;",
+   ">": "&gt;",
+   '"': "&quot;",
+   "'": "&#039;"
+  };
+
+  return entities[char];
+
+ });
 
 }
 
 
-// MAIN RESUME ANALYZER
+// RESUME ANALYZER
 
 async function analyze() {
 
@@ -355,7 +347,7 @@ async function analyze() {
  result.classList.remove("hidden");
 
  result.innerHTML =
-  "<div class='card'>Reading your resume. Please wait...</div>";
+  "<div class='card'>Analyzing your resume. Please wait...</div>";
 
 
  try {
@@ -374,42 +366,148 @@ async function analyze() {
   }
 
 
-  const resume = extractedText
-   .toLowerCase()
-   .replace(/\s+/g, " ")
-   .trim();
+  // NORMALIZE TEXT
 
-  const job = jobText
-   .toLowerCase()
-   .replace(/\s+/g, " ")
-   .trim();
+  function normalize(text) {
+
+   return text
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9+#. ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  }
+
+  const resume = normalize(extractedText);
+
+  const job = normalize(jobText);
 
 
-  // IDENTIFY REQUIRED SKILLS
+  // CLASSIFY JOB DESCRIPTION SECTIONS
 
-  const required = [...new Set(
-   skills.filter(skill => job.includes(skill))
+  const lines = jobText.split(/\n/);
+
+  let section = "essential";
+
+  let preferredText = "";
+
+  let essentialText = "";
+
+  let otherText = "";
+
+  const preferredHeading =
+   /\b(preferred|desirable|nice to have|good to have|bonus|added advantage|optional|desired)\b/i;
+
+  const essentialHeading =
+   /\b(required skills|required qualifications|must have|mandatory|essential skills|minimum requirements|qualifications required)\b/i;
+
+  const otherHeading =
+   /^\s*(responsibilities|job description|about the role|role overview|what you will do|benefits|we offer|company overview|about us)\s*:?\s*$/i;
+
+
+  lines.forEach(line => {
+
+   if (preferredHeading.test(line)) {
+
+    section = "preferred";
+
+   } else if (essentialHeading.test(line)) {
+
+    section = "essential";
+
+   } else if (otherHeading.test(line)) {
+
+    section = "other";
+
+   }
+
+   if (section === "preferred") {
+
+    preferredText += " " + line;
+
+   } else if (section === "essential") {
+
+    essentialText += " " + line;
+
+   } else {
+
+    otherText += " " + line;
+
+   }
+
+  });
+
+
+  const preferredClean = normalize(preferredText);
+
+  const essentialClean = normalize(essentialText);
+
+  const otherClean = normalize(otherText);
+
+
+  // IDENTIFY SKILLS
+
+  const foundSkills = [...new Set(
+
+   skills.filter(skill => {
+
+    const term = normalize(skill);
+
+    return job.includes(term);
+
+   })
+
   )];
+
+
+  const essential = [];
+
+  const preferred = [];
+
+
+  foundSkills.forEach(skill => {
+
+   const term = normalize(skill);
+
+   if (
+    preferredClean.includes(term) &&
+    !essentialClean.includes(term)
+   ) {
+
+    preferred.push(skill);
+
+   } else {
+
+    essential.push(skill);
+
+   }
+
+  });
 
 
   // MATCH SKILLS
 
-  const matched = required.filter(skill =>
-   resume.includes(skill)
-  );
+  function isMatched(skill) {
 
-  const missing = required.filter(skill =>
-   !resume.includes(skill)
-  );
+   const term = normalize(skill);
+
+   return resume.includes(term);
+
+  }
 
 
-  // CALCULATE MATCH SCORE
+  const matchedEssential =
+   essential.filter(isMatched);
 
-  const score = required.length > 0
-   ? Math.round(
-      (matched.length / required.length) * 100
-     )
-   : 0;
+  const missingEssential =
+   essential.filter(skill => !isMatched(skill));
+
+  const matchedPreferred =
+   preferred.filter(isMatched);
+
+  const missingPreferred =
+   preferred.filter(skill => !isMatched(skill));
 
 
   // RESUME SECTION CHECKS
@@ -438,26 +536,107 @@ async function analyze() {
    .length;
 
 
-  // GENERATE SUGGESTIONS
+  // WEIGHTED SCORING
+
+  const essentialRatio = essential.length
+   ? matchedEssential.length / essential.length
+   : null;
+
+  const preferredRatio = preferred.length
+   ? matchedPreferred.length / preferred.length
+   : null;
+
+  const qualityChecks = [
+   hasExperience,
+   hasEducation,
+   hasProjects,
+   hasAchievements,
+   hasNumbers
+  ];
+
+  const qualityScore =
+   (qualityChecks.filter(Boolean).length / 5) * 10;
+
+
+  let score;
+
+  let scoringExplanation;
+
+
+  if (essential.length && preferred.length) {
+
+   score = Math.round(
+    essentialRatio * 70 +
+    preferredRatio * 20 +
+    qualityScore
+   );
+
+   scoringExplanation =
+    "Essential skills 70%, preferred skills 20%, resume quality 10%.";
+
+  } else if (essential.length) {
+
+   score = Math.round(
+    essentialRatio * 90 +
+    qualityScore
+   );
+
+   scoringExplanation =
+    "Essential skills 90%, resume quality 10%. No preferred skills were identified.";
+
+  } else if (preferred.length) {
+
+   score = Math.round(
+    preferredRatio * 90 +
+    qualityScore
+   );
+
+   scoringExplanation =
+    "Preferred skills 90%, resume quality 10%. No essential skills were identified.";
+
+  } else {
+
+   score = null;
+
+   scoringExplanation =
+    "No recognized skills were identified in the job description. A reliable compatibility score cannot be calculated.";
+
+  }
+
+
+  // RECOMMENDATIONS
 
   const suggestions = [];
 
-  if (missing.length) {
+
+  if (missingEssential.length) {
 
    suggestions.push(
-    "Review these job-related skills. Include them only if you genuinely possess them: " +
-    missing.join(", ")
+    "Priority: Review these missing essential skills. Add them only if you genuinely possess them: " +
+    missingEssential.join(", ")
    );
 
   }
+
+
+  if (missingPreferred.length) {
+
+   suggestions.push(
+    "Additional advantage: Consider highlighting these preferred skills if you have relevant knowledge or experience: " +
+    missingPreferred.join(", ")
+   );
+
+  }
+
 
   if (!hasExperience) {
 
    suggestions.push(
-    "Add a clearly labelled Professional Experience section."
+    "Add a clearly labelled Professional Experience section. Fresh graduates can include internships or relevant practical experience."
    );
 
   }
+
 
   if (!hasEducation) {
 
@@ -467,6 +646,7 @@ async function analyze() {
 
   }
 
+
   if (!hasProjects) {
 
    suggestions.push(
@@ -474,6 +654,7 @@ async function analyze() {
    );
 
   }
+
 
   if (!hasAchievements) {
 
@@ -483,6 +664,7 @@ async function analyze() {
 
   }
 
+
   if (!hasNumbers) {
 
    suggestions.push(
@@ -490,6 +672,7 @@ async function analyze() {
    );
 
   }
+
 
   if (wordCount < 100) {
 
@@ -499,16 +682,17 @@ async function analyze() {
 
   }
 
+
   if (suggestions.length === 0) {
 
    suggestions.push(
-    "Your resume contains the main sections checked. Tailor your achievements to the specific job."
+    "Your resume contains the main sections checked. Continue tailoring your achievements to the job description."
    );
 
   }
 
 
-  // SECTION STATUS
+  // STATUS DISPLAY
 
   function status(found) {
 
@@ -519,22 +703,34 @@ async function analyze() {
   }
 
 
+  function skillList(items) {
+
+   return items.length
+    ? escapeHTML(items.join(", "))
+    : "None detected.";
+
+  }
+
+
   // DISPLAY RESULTS
 
   result.innerHTML = `
 
    <div class="card">
 
-    <h2>Analysis Complete</h2>
+    <h2>Resume Analysis Complete</h2>
 
-    <div class="score">${score}%</div>
+    ${score === null
+     ? "<h2 class='bad'>Score unavailable</h2>"
+     : `<div class="score">${score}%</div>`
+    }
 
     <p style="text-align:center">
-     Job Description Keyword Match
+     Overall Resume Compatibility
     </p>
 
     <p class="muted" style="text-align:center">
-     ${required.length} relevant skills identified.
+     ${essential.length + preferred.length} relevant skills identified.
     </p>
 
    </div>
@@ -542,29 +738,20 @@ async function analyze() {
 
    <div class="card">
 
-    <h3 class="good">
-     Matched Skills (${matched.length})
-    </h3>
+    <h3>Essential Skills — 70%</h3>
 
     <p>
-     ${matched.length
-      ? escapeHTML(matched.join(", "))
-      : "No matching skills detected."}
+     Matched: ${matchedEssential.length} of ${essential.length}
     </p>
 
-   </div>
+    <p class="good">
+     ${skillList(matchedEssential)}
+    </p>
 
-
-   <div class="card">
-
-    <h3 class="bad">
-     Missing Skills (${missing.length})
-    </h3>
+    <h3 class="bad">Missing Essential Skills</h3>
 
     <p>
-     ${missing.length
-      ? escapeHTML(missing.join(", "))
-      : "No missing keywords detected."}
+     ${skillList(missingEssential)}
     </p>
 
    </div>
@@ -572,17 +759,52 @@ async function analyze() {
 
    <div class="card">
 
-    <h3>Resume Section Review</h3>
+    <h3>Preferred Skills — 20%</h3>
 
-    <p>Professional Experience: ${status(hasExperience)}</p>
+    <p>
+     Matched: ${matchedPreferred.length} of ${preferred.length}
+    </p>
 
-    <p>Education: ${status(hasEducation)}</p>
+    <p class="good">
+     ${skillList(matchedPreferred)}
+    </p>
 
-    <p>Projects: ${status(hasProjects)}</p>
+    <h3 class="bad">Missing Preferred Skills</h3>
 
-    <p>Achievements: ${status(hasAchievements)}</p>
+    <p>
+     ${skillList(missingPreferred)}
+    </p>
 
-    <p>Measurable Results: ${status(hasNumbers)}</p>
+   </div>
+
+
+   <div class="card">
+
+    <h3>Resume Quality — 10%</h3>
+
+    <p>
+     Experience: ${status(hasExperience)}
+    </p>
+
+    <p>
+     Education: ${status(hasEducation)}
+    </p>
+
+    <p>
+     Projects: ${status(hasProjects)}
+    </p>
+
+    <p>
+     Achievements: ${status(hasAchievements)}
+    </p>
+
+    <p>
+     Measurable Results: ${status(hasNumbers)}
+    </p>
+
+    <p>
+     Resume Quality Score: ${Math.round(qualityScore)}/10
+    </p>
 
    </div>
 
@@ -619,12 +841,24 @@ async function analyze() {
 
    <div class="card">
 
+    <h3>How Your Score Works</h3>
+
+    <p>${escapeHTML(scoringExplanation)}</p>
+
+    <p class="muted">
+     This is a prototype scoring model, not an industry-standard ATS formula.
+    </p>
+
+   </div>
+
+
+   <div class="card">
+
     <h3>Important Information</h3>
 
     <p class="muted">
-     This version uses rule-based keyword matching and
-     resume section checks. It is not an AI assessment
-     and does not guarantee ATS compatibility,
+     This version uses rule-based keyword matching and resume section checks.
+     It is not a genuine AI assessment and does not guarantee ATS compatibility,
      shortlisting or employment.
     </p>
 
