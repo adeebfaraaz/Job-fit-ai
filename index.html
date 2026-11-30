@@ -108,11 +108,11 @@ async function extractPDF(file){
 async function analyze() {
 
  const file = document.getElementById("resume").files[0];
- const job = document.getElementById("job").value.toLowerCase().trim();
+ const jobInput = document.getElementById("job");
  const result = document.getElementById("result");
  const btn = document.getElementById("analyzeBtn");
 
- if (!file || !job) {
+ if (!file || !jobInput.value.trim()) {
   alert("Please upload your PDF resume and paste a job description.");
   return;
  }
@@ -131,151 +131,115 @@ async function analyze() {
  btn.disabled = true;
  btn.textContent = "Analyzing...";
  result.style.display = "block";
- result.innerHTML = "<p>Evaluating your resume...</p>";
+ result.innerHTML = "<p>Reading your resume...</p>";
 
  try {
 
-  const resume = (await extractPDF(file))
-   .toLowerCase()
-   .replace(/\s+/g, " ")
-   .trim();
-
-  if (!resume) {
-   throw new Error("No readable text found. This PDF may be scanned or image-based.");
+  if (typeof extractPDF !== "function") {
+   throw new Error("PDF reader function is missing.");
   }
 
-  const required = skills.filter(skill =>
-   job.includes(skill)
-  );
+  const resumeText = await extractPDF(file);
 
-  const matched = required.filter(skill =>
-   resume.includes(skill)
-  );
+  if (!resumeText || !resumeText.trim()) {
+   throw new Error("No readable text found in this PDF.");
+  }
 
-  const missing = required.filter(skill =>
-   !resume.includes(skill)
-  );
+  const resume = resumeText.toLowerCase().replace(/\s+/g, " ").trim();
+  const job = jobInput.value.toLowerCase().replace(/\s+/g, " ").trim();
+
+  const required = [...new Set(
+   skills.filter(skill => job.includes(skill.toLowerCase()))
+  )];
+
+  const matched = required.filter(skill => resume.includes(skill.toLowerCase()));
+  const missing = required.filter(skill => !resume.includes(skill.toLowerCase()));
 
   const score = required.length
-   ? Math.round((matched.length / required.length) * 100)
+   ? Math.round(matched.length / required.length * 100)
    : 0;
 
-  const hasExperience =
-   /\b(experience|employment|work history|professional background)\b/.test(resume);
-
-  const hasEducation =
-   /\b(education|bachelor|master|degree|diploma|university|college)\b/.test(resume);
-
-  const hasProjects =
-   /\b(projects|project experience|portfolio)\b/.test(resume);
-
-  const hasAchievements =
-   /\b(achieved|increased|reduced|improved|generated|delivered|saved|awarded|led)\b/.test(resume);
-
-  const hasNumbers =
-   /\b\d+%|\b\d+\+|\b\d+\s*(years|months|clients|projects|employees|users|sales)\b/.test(resume);
+  const hasExperience = /\b(experience|employment|work history|professional background)\b/i.test(resume);
+  const hasEducation = /\b(education|bachelor|master|degree|diploma|university|college)\b/i.test(resume);
+  const hasProjects = /\b(projects|project experience|portfolio)\b/i.test(resume);
+  const hasAchievements = /\b(achieved|increased|reduced|improved|generated|delivered|saved|awarded|led)\b/i.test(resume);
+  const hasNumbers = /\b\d+%|\b\d+\+|\b\d+\s*(years|months|clients|projects|employees|users|sales)\b/i.test(resume);
 
   const wordCount = resume.split(/\s+/).filter(Boolean).length;
 
-  let suggestions = [];
+  const suggestions = [];
 
   if (missing.length) {
-   suggestions.push(
-    "Review these job-related skills and add them only if you genuinely possess them: " +
-    missing.join(", ")
-   );
+   suggestions.push("Review these missing job-related skills. Add them only if you genuinely possess them: " + missing.join(", "));
   }
 
-  if (!hasExperience) {
-   suggestions.push("Add a clearly labelled Professional Experience section.");
-  }
-
-  if (!hasEducation) {
-   suggestions.push("Include your educational qualifications and relevant certifications.");
-  }
-
-  if (!hasProjects) {
-   suggestions.push("Add relevant projects that demonstrate your practical abilities.");
-  }
-
-  if (!hasAchievements) {
-   suggestions.push("Include specific accomplishments and explain the impact of your work.");
-  }
-
-  if (!hasNumbers) {
-   suggestions.push("Where accurate, include measurable results such as percentages, sales figures or project volumes.");
-  }
-
-  if (wordCount < 100) {
-   suggestions.push("Your extracted resume text is quite short. Check whether the PDF contains all your resume pages.");
-  }
+  if (!hasExperience) suggestions.push("Add a Professional Experience section.");
+  if (!hasEducation) suggestions.push("Include your educational qualifications.");
+  if (!hasProjects) suggestions.push("Add relevant projects demonstrating your practical abilities.");
+  if (!hasAchievements) suggestions.push("Include specific professional achievements.");
+  if (!hasNumbers) suggestions.push("Where accurate, include measurable results and figures.");
+  if (wordCount < 100) suggestions.push("Check whether all pages of your resume were extracted.");
 
   if (!suggestions.length) {
-   suggestions.push("Your resume contains several useful sections. Review each job requirement and tailor your achievements to it.");
+   suggestions.push("Your resume contains the main sections checked. Tailor your achievements to the job.");
   }
 
-  const sectionStatus = (found) =>
-   found
-    ? "<span class='good'>Detected</span>"
-    : "<span class='bad'>Not detected</span>";
+  const status = found =>
+   found ? "<span class='good'>Detected</span>" : "<span class='bad'>Not detected</span>";
 
   result.innerHTML = `
    <div class="card">
     <h2>Resume Analysis Complete</h2>
     <div class="score">${score}%</div>
     <p style="text-align:center">Job Description Keyword Match</p>
-    <p style="text-align:center;font-size:12px;color:#aab6ca">
-     ${required.length} relevant skills identified in the job description.
-    </p>
+    <p style="text-align:center">${required.length} relevant skills identified.</p>
    </div>
 
    <div class="card">
     <h3 class="good">Matched Skills (${matched.length})</h3>
-    ${matched.length ? matched.join(", ") : "No matching skills detected."}
+    <p>${matched.length ? matched.join(", ") : "No matching skills detected."}</p>
    </div>
 
    <div class="card">
     <h3 class="bad">Missing Skills (${missing.length})</h3>
-    ${missing.length ? missing.join(", ") : "No missing detected keywords."}
+    <p>${missing.length ? missing.join(", ") : "No missing keywords detected."}</p>
    </div>
 
    <div class="card">
     <h3>Resume Section Review</h3>
-    <p>Professional Experience: ${sectionStatus(hasExperience)}</p>
-    <p>Education: ${sectionStatus(hasEducation)}</p>
-    <p>Projects: ${sectionStatus(hasProjects)}</p>
-    <p>Achievements: ${sectionStatus(hasAchievements)}</p>
-    <p>Measurable Results: ${sectionStatus(hasNumbers)}</p>
+    <p>Experience: ${status(hasExperience)}</p>
+    <p>Education: ${status(hasEducation)}</p>
+    <p>Projects: ${status(hasProjects)}</p>
+    <p>Achievements: ${status(hasAchievements)}</p>
+    <p>Measurable Results: ${status(hasNumbers)}</p>
    </div>
 
    <div class="card">
     <h3>Resume Readability</h3>
-    <p>Approximately ${wordCount} words extracted from your PDF.</p>
-    <p>${wordCount >= 100
-      ? "The extracted text contains a reasonable amount of content."
-      : "The extracted text appears short. Check your PDF."}</p>
+    <p>Approximately ${wordCount} words extracted.</p>
    </div>
 
    <div class="card">
-    <h3>Personalized Improvement Suggestions</h3>
+    <h3>Improvement Recommendations</h3>
     <ul>
-     ${suggestions.map(s => "<li>" + s + "</li>").join("")}
+     ${suggestions.map(item => "<li>" + item.replace(/[&<>"']/g, "") + "</li>").join("")}
     </ul>
    </div>
 
    <p style="color:#aab6ca;font-size:12px">
-    This is a rule-based keyword and section analysis, not an AI assessment.
-    It does not guarantee ATS compatibility, shortlisting or employment.
-    Add missing skills only when they accurately reflect your abilities.
+    This is a rule-based keyword analysis, not an AI assessment.
+    It does not guarantee ATS compatibility or employment.
    </p>
   `;
 
  } catch (error) {
 
-  result.innerHTML =
-   "<div class='card'>Error: " +
-   error.message.replace(/[&<>"']/g, "") +
-   "</div>";
+  result.innerHTML = `
+   <div class="card">
+    <h3 class="bad">Analysis Error</h3>
+    <p>${String(error.message).replace(/[&<>"']/g, "")}</p>
+   </div>
+  `;
 
  } finally {
 
@@ -284,261 +248,8 @@ async function analyze() {
 
  }
 
- if (file.type !== "application/pdf" &&
-     !file.name.toLowerCase().endsWith(".pdf")) {
-  alert("Please upload a PDF file.");
-  return;
- }
-
- if (file.size > 5 * 1024 * 1024) {
-  alert("Please upload a PDF smaller than 5 MB.");
-  return;
- }
-
- btn.disabled = true;
- btn.textContent = "Analyzing...";
- result.style.display = "block";
- result.innerHTML = "<p>Evaluating your resume...</p>";
-
- try {
-
-  const resume = (await extractPDF(file))
-   .toLowerCase()
-   .replace(/\s+/g, " ")
-   .trim();
-
-  if (!resume) {
-   throw new Error("No readable text found. This PDF may be scanned or image-based.");
-  }
-
-  const required = skills.filter(skill =>
-   job.includes(skill)
-  );
-
-  const matched = required.filter(skill =>
-   resume.includes(skill)
-  );
-
-  const missing = required.filter(skill =>
-   !resume.includes(skill)
-  );
-
-  const score = required.length
-   ? Math.round((matched.length / required.length) * 100)
-   : 0;
-
-  const hasExperience =
-   /\b(experience|employment|work history|professional background)\b/.test(resume);
-
-  const hasEducation =
-   /\b(education|bachelor|master|degree|diploma|university|college)\b/.test(resume);
-
-  const hasProjects =
-   /\b(projects|project experience|portfolio)\b/.test(resume);
-
-  const hasAchievements =
-   /\b(achieved|increased|reduced|improved|generated|delivered|saved|awarded|led)\b/.test(resume);
-
-  const hasNumbers =
-   /\b\d+%|\b\d+\+|\b\d+\s*(years|months|clients|projects|employees|users|sales)\b/.test(resume);
-
-  const wordCount = resume.split(/\s+/).filter(Boolean).length;
-
-  let suggestions = [];
-
-  if (missing.length) {
-   suggestions.push(
-    "Review these job-related skills and add them only if you genuinely possess them: " +
-    missing.join(", ")
-   );
-  }
-
-  if (!hasExperience) {
-   suggestions.push("Add a clearly labelled Professional Experience section.");
-  }
-
-  if (!hasEducation) {
-   suggestions.push("Include your educational qualifications and relevant certifications.");
-  }
-
-  if (!hasProjects) {
-   suggestions.push("Add relevant projects that demonstrate your practical abilities.");
-  }
-
-  if (!hasAchievements) {
-   suggestions.push("Include specific accomplishments and explain the impact of your work.");
-  }
-
-  if (!hasNumbers) {
-   suggestions.push("Where accurate, include measurable results such as percentages, sales figures or project volumes.");
-  }
-
-  if (wordCount < 100) {
-   suggestions.push("Your extracted resume text is quite short. Check whether the PDF contains all your resume pages.");
-  }
-
-  if (!suggestions.length) {
-   suggestions.push("Your resume contains several useful sections. Review each job requirement and tailor your achievements to it.");
-  }
-
-  const sectionStatus = (found) =>
-   found
-    ? "<span class='good'>Detected</span>"
-    : "<span class='bad'>Not detected</span>";
-
-  result.innerHTML = `
-   <div class="card">
-    <h2>Resume Analysis Complete</h2>
-    <div class="score">${score}%</div>
-    <p style="text-align:center">Job Description Keyword Match</p>
-    <p style="text-align:center;font-size:12px;color:#aab6ca">
-     ${required.length} relevant skills identified in the job description.
-    </p>
-   </div>
-
-   <div class="card">
-    <h3 class="good">Matched Skills (${matched.length})</h3>
-    ${matched.length ? matched.join(", ") : "No matching skills detected."}
-   </div>
-
-   <div class="card">
-    <h3 class="bad">Missing Skills (${missing.length})</h3>
-    ${missing.length ? missing.join(", ") : "No missing detected keywords."}
-   </div>
-
-   <div class="card">
-    <h3>Resume Section Review</h3>
-    <p>Professional Experience: ${sectionStatus(hasExperience)}</p>
-    <p>Education: ${sectionStatus(hasEducation)}</p>
-    <p>Projects: ${sectionStatus(hasProjects)}</p>
-    <p>Achievements: ${sectionStatus(hasAchievements)}</p>
-    <p>Measurable Results: ${sectionStatus(hasNumbers)}</p>
-   </div>
-
-   <div class="card">
-    <h3>Resume Readability</h3>
-    <p>Approximately ${wordCount} words extracted from your PDF.</p>
-    <p>${wordCount >= 100
-      ? "The extracted text contains a reasonable amount of content."
-      : "The extracted text appears short. Check your PDF."}</p>
-   </div>
-
-   <div class="card">
-    <h3>Personalized Improvement Suggestions</h3>
-    <ul>
-     ${suggestions.map(s => "<li>" + s + "</li>").join("")}
-    </ul>
-   </div>
-
-   <p style="color:#aab6ca;font-size:12px">
-    This is a rule-based keyword and section analysis, not an AI assessment.
-    It does not guarantee ATS compatibility, shortlisting or employment.
-    Add missing skills only when they accurately reflect your abilities.
-   </p>
-  `;
-
- } catch (error) {
-
-  result.innerHTML =
-   "<div class='card'>Error: " +
-   error.message.replace(/[&<>"']/g, "") +
-   "</div>";
-
- } finally {
-
-  btn.disabled = false;
-  btn.textContent = "Analyze My Resume →";
-
- }
 }
 
- if(file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
-  alert("Please upload a PDF file.");
-  return;
- }
-
- if(file.size > 5*1024*1024){
-  alert("Please upload a PDF smaller than 5 MB.");
-  return;
- }
-
- btn.disabled = true;
- btn.textContent = "Analyzing...";
-
- result.style.display="block";
- result.innerHTML="<p>Reading your resume and matching skills...</p>";
-
- try{
-
-  const resume = await extractPDF(file);
-
-  if(!resume.trim()){
-   throw new Error("No readable text found. This PDF may be scanned or image-based.");
-  }
-
-  const matched = skills.filter(skill=>
-   job.includes(skill) && resume.includes(skill)
-  );
-
-  const required = skills.filter(skill=>job.includes(skill));
-
-  const missing = required.filter(skill=>!resume.includes(skill));
-
-  const score = required.length
-   ? Math.round((matched.length/required.length)*100)
-   : 0;
-
-  let suggestions = [];
-
-  if(missing.length)
-   suggestions.push("Consider adding relevant experience or evidence for: "+missing.join(", "));
-
-  if(!resume.includes("experience"))
-   suggestions.push("Add a clear professional experience section.");
-
-  if(!resume.includes("education"))
-   suggestions.push("Include your educational qualifications.");
-
-  if(!resume.includes("project"))
-   suggestions.push("Add relevant projects to demonstrate practical skills.");
-
-  if(!suggestions.length)
-   suggestions.push("Your resume contains the detected job keywords. Improve it further with measurable achievements.");
-
-  result.innerHTML=`
-   <div class="card">
-    <h2>Resume Analysis Complete</h2>
-    <div class="score">${score}%</div>
-    <p style="text-align:center">Keyword Match Score</p>
-   </div>
-
-   <div class="card">
-    <h3 class="good">Matched Skills (${matched.length})</h3>
-    ${matched.length ? matched.join(", ") : "No matching skills detected."}
-   </div>
-
-   <div class="card">
-    <h3 class="bad">Missing Skills (${missing.length})</h3>
-    ${missing.length ? missing.join(", ") : "No missing keywords detected."}
-   </div>
-
-   <div class="card">
-    <h3>Improvement Suggestions</h3>
-    <ul>${suggestions.map(s=>"<li>"+s+"</li>").join("")}</ul>
-   </div>
-
-   <p style="color:#aab6ca;font-size:12px">
-   This is a basic keyword-based estimate, not an AI assessment or a guarantee of job suitability.
-   </p>
-  `;
-
- }catch(error){
-  result.innerHTML="<div class='card'>Error: "+error.message.replace(/[&<>"']/g,"")+"</div>";
- }finally{
-  btn.disabled=false;
-  btn.textContent="Analyze My Resume →";
- }
-}
 </script>
 
 </body>
