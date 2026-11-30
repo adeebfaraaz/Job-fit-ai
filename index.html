@@ -2,73 +2,234 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JobFit AI - Resume Analyzer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JobFit AI | Smart Resume Analyzer</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d19;color:white;font-family:Arial,sans-serif}
-header{padding:22px 7%;border-bottom:1px solid #263249}
-.logo{font-size:25px;color:#75a5ff;font-weight:bold}
-.hero{text-align:center;padding:55px 18px 25px}
-h1{font-size:38px}
-h1 span{color:#75a5ff}
-.hero p{color:#aab6ca;line-height:1.6}
-.container{max-width:680px;margin:25px auto;padding:25px;background:#111a2b;border:1px solid #28364d;border-radius:16px}
-label{display:block;margin:20px 0 10px;font-weight:bold}
-input,textarea{width:100%;padding:14px;background:#080f1e;color:white;border:1px solid #35445e;border-radius:8px}
-textarea{min-height:140px}
-button{width:100%;padding:16px;margin-top:22px;background:#3979ef;color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold}
-#result{display:none;margin-top:25px;line-height:1.7}
-.score{font-size:48px;color:#75a5ff;font-weight:bold;text-align:center}
-.card{background:#172744;padding:18px;border-radius:10px;margin-top:15px}
-.good{color:#7be3a5}
-.bad{color:#ff9999}
-footer{text-align:center;padding:35px;color:#75839a}
+
+* {
+ box-sizing: border-box;
+}
+
+body {
+ margin: 0;
+ padding: 20px;
+ background: #0b1120;
+ color: #ffffff;
+ font-family: Arial, sans-serif;
+}
+
+.container {
+ max-width: 850px;
+ margin: auto;
+}
+
+header {
+ text-align: center;
+ padding: 30px 10px;
+}
+
+.logo {
+ font-size: 34px;
+ font-weight: bold;
+ color: #60a5fa;
+}
+
+header p {
+ color: #aab6ca;
+ line-height: 1.6;
+}
+
+.card {
+ background: #151f32;
+ border: 1px solid #263650;
+ border-radius: 14px;
+ padding: 22px;
+ margin-bottom: 20px;
+}
+
+h2, h3 {
+ margin-top: 0;
+}
+
+label {
+ display: block;
+ margin-bottom: 12px;
+ font-weight: bold;
+}
+
+input[type="file"],
+textarea {
+ width: 100%;
+ padding: 14px;
+ border-radius: 8px;
+ border: 1px solid #40516d;
+ background: #0b1120;
+ color: white;
+ margin-bottom: 20px;
+}
+
+textarea {
+ min-height: 190px;
+ resize: vertical;
+ line-height: 1.5;
+}
+
+button {
+ width: 100%;
+ padding: 16px;
+ border: none;
+ border-radius: 9px;
+ background: #2563eb;
+ color: white;
+ font-size: 16px;
+ font-weight: bold;
+ cursor: pointer;
+}
+
+button:hover {
+ background: #1d4ed8;
+}
+
+button:disabled {
+ opacity: 0.6;
+ cursor: not-allowed;
+}
+
+.score {
+ font-size: 55px;
+ font-weight: bold;
+ text-align: center;
+ color: #60a5fa;
+ margin: 15px;
+}
+
+.good {
+ color: #4ade80;
+}
+
+.bad {
+ color: #fb7185;
+}
+
+.muted {
+ color: #aab6ca;
+ font-size: 13px;
+ line-height: 1.6;
+}
+
+li {
+ margin-bottom: 12px;
+ line-height: 1.5;
+}
+
+.hidden {
+ display: none;
+}
+
+footer {
+ text-align: center;
+ color: #77859c;
+ font-size: 12px;
+ padding: 20px;
+}
+
 </style>
 </head>
 
 <body>
 
-<header><div class="logo">JobFit AI</div></header>
-
-<section class="hero">
-<h1>Your Career Starts With a <span>Better Resume.</span></h1>
-<p>Discover your job compatibility and improve your resume with JobFit AI.</p>
-</section>
-
 <div class="container">
 
-<h2>Resume Analyzer</h2>
+<header>
 
-<label>Upload Resume (PDF)</label>
-<input type="file" id="resume" accept=".pdf">
+ <div class="logo">JobFit AI</div>
 
-<label>Paste Job Description</label>
-<textarea id="job" placeholder="Paste the job description here..."></textarea>
+ <h2>Find Your Job Fit. Improve Your Resume.</h2>
 
-<button id="analyzeBtn" onclick="analyze()">Analyze My Resume →</button>
+ <p>
+ Upload your resume and paste a job description.
+ Discover matching skills, missing keywords
+ and opportunities to improve your resume.
+ </p>
 
-<div id="result"></div>
+</header>
+
+
+<div class="card">
+
+ <h3>1. Upload Your Resume</h3>
+
+ <label for="resume">Choose PDF Resume</label>
+
+ <input
+  type="file"
+  id="resume"
+  accept=".pdf,application/pdf"
+ >
+
+ <p class="muted">
+ PDF files only. Maximum file size: 5 MB.
+ Your resume is processed in your browser.
+ </p>
 
 </div>
 
-<footer>© 2026 JobFit AI | Your Career Intelligence Partner</footer>
+
+<div class="card">
+
+ <h3>2. Paste Job Description</h3>
+
+ <label for="job">Job Description</label>
+
+ <textarea
+  id="job"
+  placeholder="Paste the complete job description here..."
+ ></textarea>
+
+ <button type="button" id="analyzeBtn">
+  Analyze My Resume →
+ </button>
+
+</div>
+
+
+<div id="result" class="hidden"></div>
+
+
+<footer>
+ JobFit AI — Helping Everyone Move Forward in Their Career.
+</footer>
+
+</div>
+
 
 <script>
-if(window.pdfjsLib){
+
+// PDF.js configuration
+
+if (typeof pdfjsLib !== "undefined") {
+
  pdfjsLib.GlobalWorkerOptions.workerSrc =
- 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
 }
 
+
+// SKILLS DATABASE
+
 const skills = [
-"javascript","python","java","html","css","react","node.js",
-"sql","mysql","mongodb","excel","power bi","tableau",
-"communication","leadership","teamwork","project management",
-"marketing","sales","seo","digital marketing","accounting",
-"data analysis","machine learning","artificial intelligence",
-"aws","azure","git","customer service","recruitment",
+
+"javascript","python","java","html","css","react",
+"node.js","sql","mysql","mongodb","excel",
+"power bi","tableau","communication","leadership",
+"teamwork","project management","marketing","sales",
+"seo","digital marketing","accounting","data analysis",
+"machine learning","artificial intelligence","aws",
+"azure","git","customer service","recruitment",
 "human resources","problem solving","financial analysis",
 "content writing","graphic design","figma","c++","php",
 "typescript","angular","vue","next.js","express",
@@ -78,177 +239,437 @@ const skills = [
 "linux","cybersecurity","networking","cloud computing",
 "devops","data science","deep learning","nlp",
 "generative ai","statistics","powerpoint","word",
-"google analytics","social media marketing","email marketing",
-"brand management","market research","crm",
-"salesforce","business development","lead generation",
-"customer relationship management","recruiting",
+"google analytics","social media marketing",
+"email marketing","brand management","market research",
+"crm","salesforce","business development",
+"lead generation","customer relationship management",
 "talent acquisition","payroll","taxation","auditing",
 "financial reporting","budgeting","supply chain",
-"operations management","agile","scrum","time management",
-"critical thinking","adaptability","negotiation",
-"public speaking","writing","research","communication skills"
+"operations management","agile","scrum",
+"time management","critical thinking","adaptability",
+"negotiation","public speaking","research",
+"communication skills"
+
 ];
 
-async function extractPDF(file){
- if(!window.pdfjsLib) throw new Error("PDF reader could not load. Check your internet connection.");
 
- const data = await file.arrayBuffer();
- const pdf = await pdfjsLib.getDocument({data}).promise;
- let text = "";
+// PDF TEXT EXTRACTION
 
- for(let i=1;i<=pdf.numPages;i++){
-  const page = await pdf.getPage(i);
-  const content = await page.getTextContent();
-  text += content.items.map(item=>item.str).join(" ") + " ";
+async function extractPDF(file) {
+
+ if (typeof pdfjsLib === "undefined") {
+  throw new Error("PDF reader could not load. Check your internet connection and reload the page.");
  }
 
- return text.toLowerCase();
+ const arrayBuffer = await file.arrayBuffer();
+
+ const pdf = await pdfjsLib.getDocument({
+  data: new Uint8Array(arrayBuffer)
+ }).promise;
+
+ let fullText = "";
+
+ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+
+  const page = await pdf.getPage(pageNumber);
+
+  const content = await page.getTextContent();
+
+  const pageText = content.items
+   .map(item => item.str)
+   .join(" ");
+
+  fullText += pageText + " ";
+
+ }
+
+ return fullText;
+
 }
+
+
+// SAFE HTML OUTPUT
+
+function escapeHTML(value) {
+
+ return String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+ }[char]));
+
+}
+
+
+// MAIN RESUME ANALYZER
 
 async function analyze() {
 
- const file = document.getElementById("resume").files[0];
+ const fileInput = document.getElementById("resume");
+
  const jobInput = document.getElementById("job");
+
  const result = document.getElementById("result");
+
  const btn = document.getElementById("analyzeBtn");
 
- if (!file || !jobInput.value.trim()) {
-  alert("Please upload your PDF resume and paste a job description.");
+ const file = fileInput.files[0];
+
+ const jobText = jobInput.value.trim();
+
+
+ // VALIDATION
+
+ if (!file) {
+  alert("Please upload your PDF resume.");
   return;
  }
 
- if (file.type !== "application/pdf" &&
-     !file.name.toLowerCase().endsWith(".pdf")) {
+ if (!jobText) {
+  alert("Please paste a job description.");
+  return;
+ }
+
+ if (
+  file.type !== "application/pdf" &&
+  !file.name.toLowerCase().endsWith(".pdf")
+ ) {
   alert("Please upload a PDF file.");
   return;
  }
 
  if (file.size > 5 * 1024 * 1024) {
-  alert("Please upload a PDF smaller than 5 MB.");
+  alert("Your PDF must be smaller than 5 MB.");
   return;
  }
 
+
+ // START ANALYSIS
+
  btn.disabled = true;
- btn.textContent = "Analyzing...";
- result.style.display = "block";
- result.innerHTML = "<p>Reading your resume...</p>";
+
+ btn.textContent = "Analyzing Resume...";
+
+ result.classList.remove("hidden");
+
+ result.innerHTML =
+  "<div class='card'>Reading your resume. Please wait...</div>";
+
 
  try {
 
-  if (typeof extractPDF !== "function") {
-   throw new Error("PDF reader function is missing.");
+
+  // EXTRACT RESUME TEXT
+
+  const extractedText = await extractPDF(file);
+
+  if (!extractedText.trim()) {
+
+   throw new Error(
+    "No readable text found. Your PDF may be scanned or image-based."
+   );
+
   }
 
-  const resumeText = await extractPDF(file);
 
-  if (!resumeText || !resumeText.trim()) {
-   throw new Error("No readable text found in this PDF.");
-  }
+  const resume = extractedText
+   .toLowerCase()
+   .replace(/\s+/g, " ")
+   .trim();
 
-  const resume = resumeText.toLowerCase().replace(/\s+/g, " ").trim();
-  const job = jobInput.value.toLowerCase().replace(/\s+/g, " ").trim();
+  const job = jobText
+   .toLowerCase()
+   .replace(/\s+/g, " ")
+   .trim();
+
+
+  // IDENTIFY REQUIRED SKILLS
 
   const required = [...new Set(
-   skills.filter(skill => job.includes(skill.toLowerCase()))
+   skills.filter(skill => job.includes(skill))
   )];
 
-  const matched = required.filter(skill => resume.includes(skill.toLowerCase()));
-  const missing = required.filter(skill => !resume.includes(skill.toLowerCase()));
 
-  const score = required.length
-   ? Math.round(matched.length / required.length * 100)
+  // MATCH SKILLS
+
+  const matched = required.filter(skill =>
+   resume.includes(skill)
+  );
+
+  const missing = required.filter(skill =>
+   !resume.includes(skill)
+  );
+
+
+  // CALCULATE MATCH SCORE
+
+  const score = required.length > 0
+   ? Math.round(
+      (matched.length / required.length) * 100
+     )
    : 0;
 
-  const hasExperience = /\b(experience|employment|work history|professional background)\b/i.test(resume);
-  const hasEducation = /\b(education|bachelor|master|degree|diploma|university|college)\b/i.test(resume);
-  const hasProjects = /\b(projects|project experience|portfolio)\b/i.test(resume);
-  const hasAchievements = /\b(achieved|increased|reduced|improved|generated|delivered|saved|awarded|led)\b/i.test(resume);
-  const hasNumbers = /\b\d+%|\b\d+\+|\b\d+\s*(years|months|clients|projects|employees|users|sales)\b/i.test(resume);
 
-  const wordCount = resume.split(/\s+/).filter(Boolean).length;
+  // RESUME SECTION CHECKS
+
+  const hasExperience =
+   /\b(experience|employment|work history|professional background)\b/i.test(resume);
+
+  const hasEducation =
+   /\b(education|bachelor|master|degree|diploma|university|college)\b/i.test(resume);
+
+  const hasProjects =
+   /\b(projects|project experience|portfolio)\b/i.test(resume);
+
+  const hasAchievements =
+   /\b(achieved|increased|reduced|improved|generated|delivered|saved|awarded|led|accomplished)\b/i.test(resume);
+
+  const hasNumbers =
+   /\b\d+%|\b\d+\+|\b\d+\s*(years|months|clients|projects|employees|users|sales)\b/i.test(resume);
+
+
+  // WORD COUNT
+
+  const wordCount = resume
+   .split(/\s+/)
+   .filter(Boolean)
+   .length;
+
+
+  // GENERATE SUGGESTIONS
 
   const suggestions = [];
 
   if (missing.length) {
-   suggestions.push("Review these missing job-related skills. Add them only if you genuinely possess them: " + missing.join(", "));
+
+   suggestions.push(
+    "Review these job-related skills. Include them only if you genuinely possess them: " +
+    missing.join(", ")
+   );
+
   }
 
-  if (!hasExperience) suggestions.push("Add a Professional Experience section.");
-  if (!hasEducation) suggestions.push("Include your educational qualifications.");
-  if (!hasProjects) suggestions.push("Add relevant projects demonstrating your practical abilities.");
-  if (!hasAchievements) suggestions.push("Include specific professional achievements.");
-  if (!hasNumbers) suggestions.push("Where accurate, include measurable results and figures.");
-  if (wordCount < 100) suggestions.push("Check whether all pages of your resume were extracted.");
+  if (!hasExperience) {
 
-  if (!suggestions.length) {
-   suggestions.push("Your resume contains the main sections checked. Tailor your achievements to the job.");
+   suggestions.push(
+    "Add a clearly labelled Professional Experience section."
+   );
+
   }
 
-  const status = found =>
-   found ? "<span class='good'>Detected</span>" : "<span class='bad'>Not detected</span>";
+  if (!hasEducation) {
+
+   suggestions.push(
+    "Include your educational qualifications and relevant certifications."
+   );
+
+  }
+
+  if (!hasProjects) {
+
+   suggestions.push(
+    "Add relevant projects that demonstrate your practical abilities."
+   );
+
+  }
+
+  if (!hasAchievements) {
+
+   suggestions.push(
+    "Include specific achievements and explain the impact of your work."
+   );
+
+  }
+
+  if (!hasNumbers) {
+
+   suggestions.push(
+    "Where accurate, include measurable results such as percentages, sales figures or project volumes."
+   );
+
+  }
+
+  if (wordCount < 100) {
+
+   suggestions.push(
+    "Your resume text appears short. Check whether all PDF pages were extracted correctly."
+   );
+
+  }
+
+  if (suggestions.length === 0) {
+
+   suggestions.push(
+    "Your resume contains the main sections checked. Tailor your achievements to the specific job."
+   );
+
+  }
+
+
+  // SECTION STATUS
+
+  function status(found) {
+
+   return found
+    ? "<span class='good'>Detected ✓</span>"
+    : "<span class='bad'>Not detected ✗</span>";
+
+  }
+
+
+  // DISPLAY RESULTS
 
   result.innerHTML = `
+
    <div class="card">
-    <h2>Resume Analysis Complete</h2>
+
+    <h2>Analysis Complete</h2>
+
     <div class="score">${score}%</div>
-    <p style="text-align:center">Job Description Keyword Match</p>
-    <p style="text-align:center">${required.length} relevant skills identified.</p>
+
+    <p style="text-align:center">
+     Job Description Keyword Match
+    </p>
+
+    <p class="muted" style="text-align:center">
+     ${required.length} relevant skills identified.
+    </p>
+
    </div>
 
-   <div class="card">
-    <h3 class="good">Matched Skills (${matched.length})</h3>
-    <p>${matched.length ? matched.join(", ") : "No matching skills detected."}</p>
-   </div>
 
    <div class="card">
-    <h3 class="bad">Missing Skills (${missing.length})</h3>
-    <p>${missing.length ? missing.join(", ") : "No missing keywords detected."}</p>
+
+    <h3 class="good">
+     Matched Skills (${matched.length})
+    </h3>
+
+    <p>
+     ${matched.length
+      ? escapeHTML(matched.join(", "))
+      : "No matching skills detected."}
+    </p>
+
    </div>
 
+
    <div class="card">
+
+    <h3 class="bad">
+     Missing Skills (${missing.length})
+    </h3>
+
+    <p>
+     ${missing.length
+      ? escapeHTML(missing.join(", "))
+      : "No missing keywords detected."}
+    </p>
+
+   </div>
+
+
+   <div class="card">
+
     <h3>Resume Section Review</h3>
-    <p>Experience: ${status(hasExperience)}</p>
+
+    <p>Professional Experience: ${status(hasExperience)}</p>
+
     <p>Education: ${status(hasEducation)}</p>
+
     <p>Projects: ${status(hasProjects)}</p>
+
     <p>Achievements: ${status(hasAchievements)}</p>
+
     <p>Measurable Results: ${status(hasNumbers)}</p>
+
    </div>
 
+
    <div class="card">
+
     <h3>Resume Readability</h3>
-    <p>Approximately ${wordCount} words extracted.</p>
+
+    <p>
+     Approximately ${wordCount} words extracted.
+    </p>
+
+    <p class="muted">
+     This count is based on text extracted from your PDF.
+    </p>
+
    </div>
+
 
    <div class="card">
+
     <h3>Improvement Recommendations</h3>
+
     <ul>
-     ${suggestions.map(item => "<li>" + item.replace(/[&<>"']/g, "") + "</li>").join("")}
+
+     ${suggestions.map(item =>
+      "<li>" + escapeHTML(item) + "</li>"
+     ).join("")}
+
     </ul>
+
    </div>
 
-   <p style="color:#aab6ca;font-size:12px">
-    This is a rule-based keyword analysis, not an AI assessment.
-    It does not guarantee ATS compatibility or employment.
-   </p>
+
+   <div class="card">
+
+    <h3>Important Information</h3>
+
+    <p class="muted">
+     This version uses rule-based keyword matching and
+     resume section checks. It is not an AI assessment
+     and does not guarantee ATS compatibility,
+     shortlisting or employment.
+    </p>
+
+    <p class="muted">
+     Only include skills, qualifications and achievements
+     that accurately represent your experience.
+    </p>
+
+   </div>
+
   `;
+
 
  } catch (error) {
 
+
   result.innerHTML = `
+
    <div class="card">
+
     <h3 class="bad">Analysis Error</h3>
-    <p>${String(error.message).replace(/[&<>"']/g, "")}</p>
+
+    <p>${escapeHTML(error.message)}</p>
+
    </div>
+
   `;
+
 
  } finally {
 
   btn.disabled = false;
+
   btn.textContent = "Analyze My Resume →";
 
  }
 
 }
+
+
+// CONNECT THE BUTTON
+
+document
+ .getElementById("analyzeBtn")
+ .addEventListener("click", analyze);
 
 </script>
 
