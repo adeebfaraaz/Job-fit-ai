@@ -189,7 +189,6 @@ footer {
  </p>
 </header>
 
-
 <!-- NAVIGATION -->
 
 <div class="nav">
@@ -210,7 +209,6 @@ footer {
  </button>
 
 </div>
-
 
 <!-- RESUME ANALYZER -->
 
@@ -254,7 +252,6 @@ footer {
 
 </div>
 
-
 <!-- RESUME DOCTOR -->
 
 <div id="doctorSection" class="section">
@@ -296,13 +293,11 @@ footer {
 
 </div>
 
-
 <footer>
  JobFit AI — Career opportunities for everyone.
 </footer>
 
 </div>
-
 
 <script>
 
@@ -347,6 +342,7 @@ const skills = [
 
 
 // SHARED PDF EXTRACTION
+// PRESERVES PDF LINE BREAKS
 
 async function extractPDF(file) {
 
@@ -368,9 +364,46 @@ async function extractPDF(file) {
 
   const content = await page.getTextContent();
 
-  fullText += content.items
-   .map(item => item.str)
-   .join(" ") + "\n";
+  const lines = [];
+
+  content.items.forEach(item => {
+
+   if (!item.str || !item.str.trim()) {
+    return;
+   }
+
+   const y = item.transform
+    ? item.transform[5]
+    : 0;
+
+   let line = lines.find(existing =>
+    Math.abs(existing.y - y) < 3
+   );
+
+   if (!line) {
+
+    line = {
+     y: y,
+     items: []
+    };
+
+    lines.push(line);
+
+   }
+
+   line.items.push(item.str);
+
+  });
+
+  lines.sort((a, b) => b.y - a.y);
+
+  lines.forEach(line => {
+
+   fullText += line.items.join(" ") + "\n";
+
+  });
+
+  fullText += "\n";
 
  }
 
@@ -395,6 +428,7 @@ function escapeHTML(text) {
   return entities[char];
 
  });
+
 }
 
 
@@ -850,47 +884,62 @@ async function analyze() {
 
 
 // RESUME DOCTOR
-// RULE-BASED REWRITING
+// IMPROVED RULE-BASED REWRITING
 
 function improveSentence(sentence) {
 
- const original = sentence.trim();
+ let improved = sentence.trim();
 
  const rules = [
 
   {
-   pattern: /^responsible for (.+)$/i,
-   replacement: "Managed $1"
+   pattern: /\bresponsible\s+for\s+handling\b/i,
+   replacement: "Managed"
   },
 
   {
-   pattern: /^worked on (.+)$/i,
-   replacement: "Contributed to $1"
+   pattern: /\bresponsible\s+for\b/i,
+   replacement: "Managed"
   },
 
   {
-   pattern: /^helped (.+)$/i,
-   replacement: "Supported $1"
+   pattern: /\bworked\s+on\b/i,
+   replacement: "Contributed to"
   },
 
   {
-   pattern: /^assisted with (.+)$/i,
-   replacement: "Provided assistance with $1"
+   pattern: /\bhelped\b/i,
+   replacement: "Supported"
   },
 
   {
-   pattern: /^involved in (.+)$/i,
-   replacement: "Contributed to $1"
+   pattern: /\bassisted\s+with\b/i,
+   replacement: "Supported"
   },
 
   {
-   pattern: /^handled (.+)$/i,
-   replacement: "Managed $1"
+   pattern: /\binvolved\s+in\b/i,
+   replacement: "Contributed to"
   },
 
   {
-   pattern: /^did (.+)$/i,
-   replacement: "Completed $1"
+   pattern: /\bhandled\b/i,
+   replacement: "Managed"
+  },
+
+  {
+   pattern: /\bduties\s+included\b/i,
+   replacement: "Responsibilities included"
+  },
+
+  {
+   pattern: /\btasked\s+with\b/i,
+   replacement: "Assigned to"
+  },
+
+  {
+   pattern: /\bdid\b/i,
+   replacement: "Completed"
   }
 
  ];
@@ -898,19 +947,14 @@ function improveSentence(sentence) {
 
  for (const rule of rules) {
 
-  if (rule.pattern.test(original)) {
-
-   return original.replace(
-    rule.pattern,
-    rule.replacement
-   );
-
-  }
+  improved = improved.replace(
+   rule.pattern,
+   rule.replacement
+  );
 
  }
 
-
- return original;
+ return improved;
 
 }
 
@@ -919,32 +963,39 @@ function improveSentence(sentence) {
 
 function findWeakSentences(text) {
 
- const cleanedText = text
+ const sentences = text
   .replace(/\r/g, "\n")
   .replace(/[•●▪■]/g, "\n")
-  .replace(/([.!?])\s+(?=[A-Z])/g, "$1\n");
-
- const sentences = cleanedText
-  .split(/[\n]+/)
-  .map(item => item.trim().replace(/^[\d.\-)\s]+/, ""))
+  .split(/\n+/)
+  .flatMap(line =>
+   line.split(/(?<=[.!?])\s+/)
+  )
+  .map(item =>
+   item.trim().replace(/^[\d.\-)\s]+/, "")
+  )
   .filter(item =>
    item.length >= 12 &&
-   item.length <= 300
+   item.length <= 500
   );
 
+
  const weakPatterns = [
+
   /\bresponsible\s+for\b/i,
   /\bworked\s+on\b/i,
   /\bhelped\b/i,
   /\bassisted\s+with\b/i,
   /\binvolved\s+in\b/i,
   /\bhandled\b/i,
-  /\bdid\b/i,
   /\bduties\s+included\b/i,
-  /\btasked\s+with\b/i
+  /\btasked\s+with\b/i,
+  /\bdid\b/i
+
  ];
 
+
  const results = [];
+
 
  sentences.forEach(sentence => {
 
@@ -960,19 +1011,23 @@ function findWeakSentences(text) {
     improved &&
     improved.trim() !== sentence.trim()
    ) {
+
     results.push({
      original: sentence,
      improved: improved
     });
+
    }
 
   }
 
  });
 
+
  return results.slice(0, 20);
 
 }
+
 
 // RESUME DOCTOR BUTTON
 
@@ -1039,7 +1094,24 @@ async function reviewResume() {
 
      <p class="muted">
       This does not mean the resume is perfect.
-      The first version only checks a limited set of phrases.
+     </p>
+
+     <h3>PDF Extraction Diagnostics</h3>
+
+     <p>
+      Extracted approximately
+      ${text.trim().split(/\s+/).length}
+      words from your PDF.
+     </p>
+
+     <label>Extracted PDF Text (first 2,000 characters)</label>
+
+     <textarea readonly>${escapeHTML(text.substring(0, 2000))}</textarea>
+
+     <p class="muted">
+      Check whether your resume text is visible above.
+      If it is missing or unreadable, the PDF may be scanned
+      or image-based rather than text-based.
      </p>
 
     </div>
@@ -1111,7 +1183,7 @@ async function reviewResume() {
     <h3>Important Information</h3>
 
     <p class="muted">
-     Resume Doctor uses predefined rewriting rules.
+     Resume Doctor currently uses predefined rewriting rules.
      It does not understand the full context of your work.
      Verify every suggestion before using it.
     </p>
