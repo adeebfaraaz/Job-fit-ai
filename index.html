@@ -283,6 +283,173 @@ async function analyze() {
   btn.textContent = "Analyze My Resume →";
 
  }
+
+ if (file.type !== "application/pdf" &&
+     !file.name.toLowerCase().endsWith(".pdf")) {
+  alert("Please upload a PDF file.");
+  return;
+ }
+
+ if (file.size > 5 * 1024 * 1024) {
+  alert("Please upload a PDF smaller than 5 MB.");
+  return;
+ }
+
+ btn.disabled = true;
+ btn.textContent = "Analyzing...";
+ result.style.display = "block";
+ result.innerHTML = "<p>Evaluating your resume...</p>";
+
+ try {
+
+  const resume = (await extractPDF(file))
+   .toLowerCase()
+   .replace(/\s+/g, " ")
+   .trim();
+
+  if (!resume) {
+   throw new Error("No readable text found. This PDF may be scanned or image-based.");
+  }
+
+  const required = skills.filter(skill =>
+   job.includes(skill)
+  );
+
+  const matched = required.filter(skill =>
+   resume.includes(skill)
+  );
+
+  const missing = required.filter(skill =>
+   !resume.includes(skill)
+  );
+
+  const score = required.length
+   ? Math.round((matched.length / required.length) * 100)
+   : 0;
+
+  const hasExperience =
+   /\b(experience|employment|work history|professional background)\b/.test(resume);
+
+  const hasEducation =
+   /\b(education|bachelor|master|degree|diploma|university|college)\b/.test(resume);
+
+  const hasProjects =
+   /\b(projects|project experience|portfolio)\b/.test(resume);
+
+  const hasAchievements =
+   /\b(achieved|increased|reduced|improved|generated|delivered|saved|awarded|led)\b/.test(resume);
+
+  const hasNumbers =
+   /\b\d+%|\b\d+\+|\b\d+\s*(years|months|clients|projects|employees|users|sales)\b/.test(resume);
+
+  const wordCount = resume.split(/\s+/).filter(Boolean).length;
+
+  let suggestions = [];
+
+  if (missing.length) {
+   suggestions.push(
+    "Review these job-related skills and add them only if you genuinely possess them: " +
+    missing.join(", ")
+   );
+  }
+
+  if (!hasExperience) {
+   suggestions.push("Add a clearly labelled Professional Experience section.");
+  }
+
+  if (!hasEducation) {
+   suggestions.push("Include your educational qualifications and relevant certifications.");
+  }
+
+  if (!hasProjects) {
+   suggestions.push("Add relevant projects that demonstrate your practical abilities.");
+  }
+
+  if (!hasAchievements) {
+   suggestions.push("Include specific accomplishments and explain the impact of your work.");
+  }
+
+  if (!hasNumbers) {
+   suggestions.push("Where accurate, include measurable results such as percentages, sales figures or project volumes.");
+  }
+
+  if (wordCount < 100) {
+   suggestions.push("Your extracted resume text is quite short. Check whether the PDF contains all your resume pages.");
+  }
+
+  if (!suggestions.length) {
+   suggestions.push("Your resume contains several useful sections. Review each job requirement and tailor your achievements to it.");
+  }
+
+  const sectionStatus = (found) =>
+   found
+    ? "<span class='good'>Detected</span>"
+    : "<span class='bad'>Not detected</span>";
+
+  result.innerHTML = `
+   <div class="card">
+    <h2>Resume Analysis Complete</h2>
+    <div class="score">${score}%</div>
+    <p style="text-align:center">Job Description Keyword Match</p>
+    <p style="text-align:center;font-size:12px;color:#aab6ca">
+     ${required.length} relevant skills identified in the job description.
+    </p>
+   </div>
+
+   <div class="card">
+    <h3 class="good">Matched Skills (${matched.length})</h3>
+    ${matched.length ? matched.join(", ") : "No matching skills detected."}
+   </div>
+
+   <div class="card">
+    <h3 class="bad">Missing Skills (${missing.length})</h3>
+    ${missing.length ? missing.join(", ") : "No missing detected keywords."}
+   </div>
+
+   <div class="card">
+    <h3>Resume Section Review</h3>
+    <p>Professional Experience: ${sectionStatus(hasExperience)}</p>
+    <p>Education: ${sectionStatus(hasEducation)}</p>
+    <p>Projects: ${sectionStatus(hasProjects)}</p>
+    <p>Achievements: ${sectionStatus(hasAchievements)}</p>
+    <p>Measurable Results: ${sectionStatus(hasNumbers)}</p>
+   </div>
+
+   <div class="card">
+    <h3>Resume Readability</h3>
+    <p>Approximately ${wordCount} words extracted from your PDF.</p>
+    <p>${wordCount >= 100
+      ? "The extracted text contains a reasonable amount of content."
+      : "The extracted text appears short. Check your PDF."}</p>
+   </div>
+
+   <div class="card">
+    <h3>Personalized Improvement Suggestions</h3>
+    <ul>
+     ${suggestions.map(s => "<li>" + s + "</li>").join("")}
+    </ul>
+   </div>
+
+   <p style="color:#aab6ca;font-size:12px">
+    This is a rule-based keyword and section analysis, not an AI assessment.
+    It does not guarantee ATS compatibility, shortlisting or employment.
+    Add missing skills only when they accurately reflect your abilities.
+   </p>
+  `;
+
+ } catch (error) {
+
+  result.innerHTML =
+   "<div class='card'>Error: " +
+   error.message.replace(/[&<>"']/g, "") +
+   "</div>";
+
+ } finally {
+
+  btn.disabled = false;
+  btn.textContent = "Analyze My Resume →";
+
+ }
 }
 
  if(file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
