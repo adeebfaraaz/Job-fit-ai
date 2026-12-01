@@ -3,238 +3,817 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>JobFit AI - Career Platform</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <style>
-* { box-sizing: border-box; }
+* {
+ box-sizing: border-box;
+}
 
 body {
- margin: 0; padding: 18px; background: #101827; color: white;
+ margin: 0;
+ padding: 18px;
+ background: #101827;
+ color: white;
  font-family: Arial, sans-serif;
 }
-.container { max-width: 850px; margin: auto; }
-header { text-align: center; padding: 25px 10px; }
-header h1 { font-size: 34px; margin-bottom: 10px; }
-header h1 span { color: #38bdf8; }
-header p, .muted { color: #94a3b8; line-height: 1.6; }
+
+.container {
+ max-width: 850px;
+ margin: auto;
+}
+
+header {
+ text-align: center;
+ padding: 25px 10px;
+}
+
+header h1 {
+ font-size: 34px;
+ margin-bottom: 10px;
+}
+
+header h1 span {
+ color: #38bdf8;
+}
+
+header p, .muted {
+ color: #94a3b8;
+ line-height: 1.6;
+}
 
 .card {
- background: #1d293b; padding: 22px; border-radius: 14px;
- margin-bottom: 18px; border: 1px solid #334155;
+ background: #1d293b;
+ padding: 22px;
+ border-radius: 14px;
+ margin-bottom: 18px;
+ border: 1px solid #334155;
 }
-h2, h3 { margin-top: 0; }
-h3 { color: #e2e8f0; }
-label { display: block; margin: 16px 0 9px; font-weight: bold; }
+
+h2, h3 {
+ margin-top: 0;
+}
+
+h3 {
+ color: #e2e8f0;
+}
+
+label {
+ display: block;
+ margin: 16px 0 9px;
+ font-weight: bold;
+}
 
 input, textarea {
- width: 100%; padding: 14px; border-radius: 8px;
- border: 1px solid #475569; background: #0f172a;
- color: white; font-size: 15px;
+ width: 100%;
+ padding: 14px;
+ border-radius: 8px;
+ border: 1px solid #475569;
+ background: #0f172a;
+ color: white;
+ font-size: 15px;
 }
-textarea { min-height: 150px; resize: vertical; }
+
+textarea {
+ min-height: 150px;
+ resize: vertical;
+}
+
 button {
- padding: 14px; border: none; border-radius: 8px;
- background: #0284c7; color: white; font-size: 16px;
- font-weight: bold; cursor: pointer;
+ padding: 14px;
+ border: none;
+ border-radius: 8px;
+ background: #0284c7;
+ color: white;
+ font-size: 16px;
+ font-weight: bold;
+ cursor: pointer;
 }
-button:disabled { opacity: 0.6; }
-.main-button { width: 100%; margin-top: 18px; }
-.copy-button { margin-top: 10px; width: 100%; }
-.nav { display: flex; gap: 10px; margin-bottom: 18px; }
-.nav button { flex: 1; }
-.nav button.active {
- background: #0369a1; outline: 2px solid #38bdf8;
+
+button:disabled {
+ opacity: 0.6;
 }
-.section { display: none; }
-.section.active { display: block; }
-.score {
- font-size: 55px; font-weight: bold; color: #38bdf8;
- text-align: center; margin: 15px;
+
+.main-button {
+ width: 100%;
+ margin-top: 18px;
 }
-.good { color: #4ade80; }
-.bad { color: #fb7185; }
-.hidden { display: none; }
-.result-item {
- background: #0f172a; padding: 16px; border-radius: 10px;
- margin-bottom: 15px; border: 1px solid #334155;
+
+.copy-button {
+ margin-top: 10px;
+ width: 100%;
 }
-.result-item textarea { min-height: 100px; }
-.builder-grid {
- display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px;
-}
-.full-width { grid-column: 1 / -1; }
-.preview {
- background: white; color: #1e293b; padding: 28px;
- border-radius: 8px; line-height: 1.5; overflow-wrap: anywhere;
-}
-.preview h1 {
- color: #17365d; text-align: center; margin: 0 0 5px;
- font-size: 25px;
-}
-.preview-contact {
- text-align: center; color: #475569; font-size: 12px;
+
+.nav {
+ display: flex;
+ gap: 10px;
  margin-bottom: 18px;
 }
-.preview h2 {
- color: #17365d; font-size: 14px; letter-spacing: .5px;
- border-bottom: 1px solid #94a3b8; padding-bottom: 4px;
- margin: 18px 0 7px;
+
+.nav button {
+ flex: 1;
 }
-.preview p { margin: 4px 0; white-space: pre-wrap; }
-.preview .resume-content { white-space: pre-wrap; }
+
+.nav button.active {
+ background: #0369a1;
+ outline: 2px solid #38bdf8;
+}
+
+.section {
+ display: none;
+}
+
+.section.active {
+ display: block;
+}
+
+.score {
+ font-size: 55px;
+ font-weight: bold;
+ color: #38bdf8;
+ text-align: center;
+ margin: 15px;
+}
+
+.good {
+ color: #4ade80;
+}
+
+.bad {
+ color: #fb7185;
+}
+
+.hidden {
+ display: none;
+}
+
+.result-item {
+ background: #0f172a;
+ padding: 16px;
+ border-radius: 10px;
+ margin-bottom: 15px;
+ border: 1px solid #334155;
+}
+
+.result-item textarea {
+ min-height: 100px;
+}
+
 footer {
- text-align: center; color: #94a3b8; font-size: 13px; padding: 20px 5px;
+ text-align: center;
+ color: #94a3b8;
+ font-size: 13px;
+ padding: 20px 5px;
 }
+
+/* RESUME BUILDER STYLES */
+
+.builder-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 15px;
+}
+
+.builder-grid .full-width {
+ grid-column: 1 / -1;
+}
+
+.builder-grid textarea {
+ min-height: 110px;
+}
+
+.builder-help {
+ color: #94a3b8;
+ font-size: 13px;
+ line-height: 1.5;
+}
+
+.preview {
+ background: white;
+ color: #222;
+ padding: 35px;
+ border-radius: 8px;
+ margin-top: 20px;
+ font-family: Arial, sans-serif;
+ line-height: 1.5;
+ overflow-wrap: anywhere;
+}
+
+.preview h1 {
+ color: #12304a;
+ font-size: 27px;
+ margin: 0 0 5px;
+}
+
+.preview h2 {
+ color: #12304a;
+ font-size: 16px;
+ border-bottom: 1px solid #b8c5d1;
+ padding-bottom: 5px;
+ margin-top: 22px;
+ margin-bottom: 8px;
+}
+
+.preview h3 {
+ color: #333;
+ font-size: 14px;
+ margin: 10px 0 4px;
+}
+
+.preview p {
+ margin: 5px 0;
+ font-size: 13px;
+ white-space: pre-line;
+}
+
+.preview-contact {
+ color: #555;
+ font-size: 12px;
+ margin-bottom: 15px;
+}
+
+.preview-section {
+ margin-bottom: 12px;
+}
+
+.preview ul {
+ padding-left: 20px;
+ font-size: 13px;
+}
+
+.preview li {
+ margin-bottom: 4px;
+}
+
+.builder-actions {
+ display: flex;
+ gap: 10px;
+ flex-wrap: wrap;
+}
+
+.builder-actions button {
+ flex: 1;
+ min-width: 130px;
+}
+
+.secondary-button {
+ background: #475569;
+}
+
 @media(max-width: 600px) {
- .nav { flex-direction: column; }
- .builder-grid { grid-template-columns: 1fr; }
- .full-width { grid-column: auto; }
-}
-@media print {
- body { background: white !important; color: #1e293b !important; padding: 0; }
- body * { visibility: hidden !important; }
- #builderPreview, #builderPreview * { visibility: visible !important; }
- #builderPreview {
-  display: block !important; position: absolute; left: 0; top: 0;
-  width: 100%; padding: 0; margin: 0; border: 0; box-shadow: none;
+ .nav {
+  flex-direction: column;
  }
- #builderPreview .preview { padding: 0; border-radius: 0; }
- @page { size: A4; margin: 16mm; }
+
+ .builder-grid {
+  grid-template-columns: 1fr;
+ }
+
+ .builder-grid .full-width {
+  grid-column: auto;
+ }
+
+ .preview {
+  padding: 22px;
+ }
+}
+
+/* PRINT FORMATTING */
+
+@media print {
+ body {
+  background: white !important;
+  color: black !important;
+  padding: 0 !important;
+  margin: 0 !important;
+ }
+
+ body * {
+  visibility: hidden !important;
+ }
+
+ #resumePreview,
+ #resumePreview * {
+  visibility: visible !important;
+ }
+
+ #resumePreview {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  margin: 0;
+  padding: 15mm;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+ }
+
+ .no-print {
+  display: none !important;
+ }
+
+ @page {
+  size: A4;
+  margin: 0;
+ }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
  <h1>JobFit <span>AI</span></h1>
- <p>Understand your resume. Improve your profile. Move closer to your career goals.</p>
+ <p>
+  Understand your resume. Improve your profile.
+  Move closer to your career goals.
+ </p>
 </header>
 
+<!-- NAVIGATION -->
+
 <div class="nav">
- <button id="analyzerTab" class="active" onclick="showSection('analyzer')">Resume Analyzer</button>
- <button id="doctorTab" onclick="showSection('doctor')">Resume Doctor</button>
- <button id="builderTab" onclick="showSection('builder')">Resume Builder</button>
+
+ <button
+  id="analyzerTab"
+  class="active"
+  onclick="showSection('analyzer')"
+ >
+  Resume Analyzer
+ </button>
+
+ <button
+  id="doctorTab"
+  onclick="showSection('doctor')"
+ >
+  Resume Doctor
+ </button>
+
+ <button
+  id="builderTab"
+  onclick="showSection('builder')"
+ >
+  Resume Builder
+ </button>
+
 </div>
+
+<!-- RESUME ANALYZER -->
 
 <div id="analyzerSection" class="section active">
+
  <div class="card">
   <h2>Resume Analyzer</h2>
-  <p class="muted">Upload your resume and paste a job description to understand how well your profile matches the role.</p>
+
+  <p class="muted">
+   Upload your resume and paste a job description
+   to understand how well your profile matches the role.
+  </p>
+
   <label for="resume">Upload Resume (PDF)</label>
-  <input type="file" id="resume" accept=".pdf,application/pdf">
+
+  <input
+   type="file"
+   id="resume"
+   accept=".pdf,application/pdf"
+  >
+
   <label for="job">Paste Job Description</label>
-  <textarea id="job" placeholder="Paste the complete job description here..."></textarea>
-  <button id="analyzeBtn" class="main-button" type="button">Analyze My Resume →</button>
+
+  <textarea
+   id="job"
+   placeholder="Paste the complete job description here..."
+  ></textarea>
+
+  <button
+   id="analyzeBtn"
+   class="main-button"
+   type="button"
+  >
+   Analyze My Resume →
+  </button>
+
  </div>
+
  <div id="result" class="hidden"></div>
+
 </div>
+
+<!-- RESUME DOCTOR -->
 
 <div id="doctorSection" class="section">
+
  <div class="card">
+
   <h2>Resume Doctor</h2>
-  <p class="muted">Find vague or weak resume statements and improve their professional wording.</p>
-  <p class="good">Your original information will be preserved.</p>
-  <label for="doctorResume">Upload Resume (PDF)</label>
-  <input type="file" id="doctorResume" accept=".pdf,application/pdf">
-  <button id="doctorBtn" class="main-button" type="button">Review My Resume →</button>
+
+  <p class="muted">
+   Find vague or weak resume statements and
+   improve their professional wording.
+  </p>
+
+  <p class="good">
+   Your original information will be preserved.
+  </p>
+
+  <label for="doctorResume">
+   Upload Resume (PDF)
+  </label>
+
+  <input
+   type="file"
+   id="doctorResume"
+   accept=".pdf,application/pdf"
+  >
+
+  <button
+   id="doctorBtn"
+   class="main-button"
+   type="button"
+  >
+   Review My Resume →
+  </button>
+
  </div>
+
  <div id="doctorResult" class="hidden"></div>
+
 </div>
+
+<!-- RESUME BUILDER -->
 
 <div id="builderSection" class="section">
+
  <div class="card">
+
   <h2>Resume Builder</h2>
-  <p class="muted">Create a clean, professional resume. Enter accurate information and preview your resume before printing or saving it as a PDF.</p>
+
+  <p class="muted">
+   Create a professional resume from scratch.
+   Enter your details below and generate your resume preview.
+  </p>
+
+  <p class="builder-help">
+   Fill in the information you want to include.
+   You can leave sections blank if they do not apply to you.
+  </p>
 
   <div class="builder-grid">
-   <div>
+
+   <div class="full-width">
     <label for="builderName">Full Name *</label>
-    <input id="builderName" type="text" placeholder="e.g. Alex Morgan">
+    <input
+     id="builderName"
+     type="text"
+     placeholder="e.g. Alex Morgan"
+    >
    </div>
+
+   <div class="full-width">
+    <label for="builderTitle">Professional Title</label>
+    <input
+     id="builderTitle"
+     type="text"
+     placeholder="e.g. Software Developer"
+    >
+   </div>
+
    <div>
-    <label for="builderRole">Professional Title</label>
-    <input id="builderRole" type="text" placeholder="e.g. Sales Executive">
+    <label for="builderEmail">Email Address</label>
+    <input
+     id="builderEmail"
+     type="email"
+     placeholder="you@example.com"
+    >
    </div>
+
    <div>
-    <label for="builderEmail">Email</label>
-    <input id="builderEmail" type="email" placeholder="you@example.com">
+    <label for="builderPhone">Phone Number</label>
+    <input
+     id="builderPhone"
+     type="tel"
+     placeholder="+91 98765 43210"
+    >
    </div>
-   <div>
-    <label for="builderPhone">Phone</label>
-    <input id="builderPhone" type="tel" placeholder="+91 ...">
-   </div>
+
    <div class="full-width">
     <label for="builderLocation">City / Location</label>
-    <input id="builderLocation" type="text" placeholder="e.g. Hyderabad, India">
+    <input
+     id="builderLocation"
+     type="text"
+     placeholder="e.g. Hyderabad, India"
+    >
    </div>
+
    <div class="full-width">
     <label for="builderSummary">Professional Summary</label>
-    <textarea id="builderSummary" placeholder="Write 2–4 sentences describing your experience, strengths and career focus."></textarea>
+    <textarea
+     id="builderSummary"
+     placeholder="Write a short professional introduction..."
+    ></textarea>
    </div>
+
    <div class="full-width">
     <label for="builderExperience">Work Experience</label>
-    <textarea id="builderExperience" placeholder="Job Title | Company | Dates&#10;Describe your responsibilities and achievements. Put each point on a new line."></textarea>
+    <textarea
+     id="builderExperience"
+     placeholder="Job Title | Company | Dates&#10;Describe your responsibilities and achievements..."
+    ></textarea>
    </div>
+
    <div class="full-width">
     <label for="builderEducation">Education</label>
-    <textarea id="builderEducation" placeholder="Degree | Institution | Graduation year&#10;Add relevant details on new lines."></textarea>
+    <textarea
+     id="builderEducation"
+     placeholder="Degree | Institution | Graduation Year"
+    ></textarea>
    </div>
+
    <div class="full-width">
     <label for="builderSkills">Skills</label>
-    <textarea id="builderSkills" placeholder="Enter skills separated by commas, e.g. Communication, Excel, Sales, CRM"></textarea>
+    <textarea
+     id="builderSkills"
+     placeholder="Separate your skills with commas. Example: Communication, Python, Excel, Project Management"
+    ></textarea>
    </div>
+
    <div class="full-width">
     <label for="builderProjects">Projects</label>
-    <textarea id="builderProjects" placeholder="Project name&#10;Describe what you did and the outcome."></textarea>
+    <textarea
+     id="builderProjects"
+     placeholder="Project name&#10;Describe what you built or accomplished..."
+    ></textarea>
    </div>
+
    <div class="full-width">
-    <label for="builderCertifications">Certifications & Achievements</label>
-    <textarea id="builderCertifications" placeholder="Add relevant certifications, awards or achievements."></textarea>
+    <label for="builderCertifications">
+     Certifications & Achievements
+    </label>
+    <textarea
+     id="builderCertifications"
+     placeholder="Certifications, awards and achievements..."
+    ></textarea>
    </div>
+
   </div>
 
-  <button id="generateResumeBtn" class="main-button" type="button">Generate Resume Preview →</button>
+  <button
+   id="generateResumeBtn"
+   class="main-button"
+   type="button"
+  >
+   Generate Resume Preview →
+  </button>
+
  </div>
 
- <div id="builderPreview" class="card hidden">
-  <div class="preview" id="resumePreviewContent"></div>
-  <button id="printResumeBtn" class="main-button" type="button">Print / Save as PDF</button>
-  <p class="muted">On the print screen, choose “Save as PDF” if your browser or device offers that option.</p>
+ <div id="builderOutput" class="hidden">
+
+  <div class="card">
+
+   <h2>Resume Preview</h2>
+
+   <p class="muted no-print">
+    Review your resume below. Use the print button
+    to print or save it as a PDF.
+   </p>
+
+   <div class="builder-actions no-print">
+
+    <button
+     id="printResumeBtn"
+     type="button"
+    >
+     Print / Save as PDF
+    </button>
+
+    <button
+     id="editResumeBtn"
+     class="secondary-button"
+     type="button"
+    >
+     Edit Details
+    </button>
+
+   </div>
+
+   <div
+    id="resumePreview"
+    class="preview"
+   ></div>
+
+  </div>
+
  </div>
+
 </div>
 
-<footer>JobFit AI — Career opportunities for everyone.</footer>
+<footer>
+ JobFit AI — Career opportunities for everyone.
+</footer>
+
 </div>
 
 <script>
-   .filter(item => item.length > 20);
+ // PDF WORKER
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
- const weakPatterns = [
-  /\bresponsible for\b/i, /\bworked on\b/i, /\bhelped\b/i,
-  /\bassisted with\b/i, /\binvolved in\b/i, /\bhandled\b/i,
-  /\bduties included\b/i, /\btasked with\b/i, /\bdid\b/i
- ];
 
- return sentences.filter(sentence =>
-  weakPatterns.some(pattern => pattern.test(sentence))
- );
+// SKILLS DATABASE
+
+const skills = [
+"javascript","python","java","html","css","react",
+"node.js","sql","mysql","mongodb","excel",
+"power bi","tableau","communication","leadership",
+"teamwork","project management","marketing","sales",
+"seo","digital marketing","accounting","data analysis",
+"machine learning","artificial intelligence","aws",
+"azure","git","customer service","recruitment",
+"human resources","problem solving","financial analysis",
+"content writing","graphic design","figma","c++","php",
+"typescript","angular","vue","next.js","express",
+"spring boot","django","flask","laravel","wordpress",
+"c#","dotnet","ruby","swift","kotlin","go",
+"rest api","graphql","docker","kubernetes","jenkins",
+"linux","cybersecurity","networking","cloud computing",
+"devops","data science","deep learning","nlp",
+"generative ai","statistics","powerpoint","word",
+"google analytics","social media marketing",
+"email marketing","brand management","market research",
+"crm","salesforce","business development",
+"lead generation","customer relationship management",
+"talent acquisition","payroll","taxation","auditing",
+"financial reporting","budgeting","supply chain",
+"operations management","agile","scrum",
+"time management","critical thinking","adaptability",
+"negotiation","public speaking","research",
+"communication skills"
+];
+
+
+// SHARED PDF EXTRACTION
+// PRESERVES PDF LINE BREAKS
+
+async function extractPDF(file) {
+
+ const arrayBuffer = await file.arrayBuffer();
+
+ const pdf = await pdfjsLib.getDocument({
+  data: arrayBuffer
+ }).promise;
+
+ let fullText = "";
+
+ for (
+  let pageNumber = 1;
+  pageNumber <= pdf.numPages;
+  pageNumber++
+ ) {
+
+  const page = await pdf.getPage(pageNumber);
+
+  const content = await page.getTextContent();
+
+  const lines = [];
+
+  content.items.forEach(item => {
+
+   if (!item.str || !item.str.trim()) {
+    return;
+   }
+
+   const y = item.transform
+    ? item.transform[5]
+    : 0;
+
+   let line = lines.find(existing =>
+    Math.abs(existing.y - y) < 3
+   );
+
+   if (!line) {
+
+    line = {
+     y: y,
+     items: []
+    };
+
+    lines.push(line);
+
+   }
+
+   line.items.push(item.str);
+
+  });
+
+  lines.sort((a, b) => b.y - a.y);
+
+  lines.forEach(line => {
+
+   fullText += line.items.join(" ") + "\n";
+
+  });
+
+  fullText += "\n";
+
+ }
+
+ return fullText;
 }
 
-async function reviewResume() {
- const file = document.getElementById("doctorResume").files[0];
- const result = document.getElementById("doctorResult");
- const btn = document.getElementById("doctorBtn");
+
+// HTML SAFETY
+
+function escapeHTML(text) {
+
+ return String(text).replace(/[&<>"']/g, char => {
+
+  const entities = {
+   "&": "&amp;",
+   "<": "&lt;",
+   ">": "&gt;",
+   '"': "&quot;",
+   "'": "&#039;"
+  };
+
+  return entities[char];
+
+ });
+
+}
+
+
+// NAVIGATION
+
+function showSection(name) {
+
+ document.getElementById("analyzerSection")
+  .classList.toggle("active", name === "analyzer");
+
+ document.getElementById("doctorSection")
+  .classList.toggle("active", name === "doctor");
+
+ document.getElementById("builderSection")
+  .classList.toggle("active", name === "builder");
+
+ document.getElementById("analyzerTab")
+  .classList.toggle("active", name === "analyzer");
+
+ document.getElementById("doctorTab")
+  .classList.toggle("active", name === "doctor");
+
+ document.getElementById("builderTab")
+  .classList.toggle("active", name === "builder");
+
+}
+
+
+// TEXT NORMALIZATION
+
+function normalize(text) {
+
+ return text
+  .toLowerCase()
+  .replace(/&/g, " and ")
+  .replace(/[^a-z0-9+#. ]/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
+
+}
+
+
+// RESUME ANALYZER
+
+async function analyze() {
+
+ const file = document.getElementById("resume").files[0];
+ const jobText = document.getElementById("job").value.trim();
+
+ const result = document.getElementById("result");
+
+ const btn = document.getElementById("analyzeBtn");
+
 
  if (!file) {
   alert("Please upload your PDF resume.");
   return;
  }
 
- if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+ if (!jobText) {
+  alert("Please paste a job description.");
+  return;
+ }
+
+ if (
+  file.type !== "application/pdf" &&
+  !file.name.toLowerCase().endsWith(".pdf")
+ ) {
   alert("Please upload a PDF file.");
   return;
  }
@@ -244,12 +823,554 @@ async function reviewResume() {
   return;
  }
 
+
  btn.disabled = true;
- btn.textContent = "Reviewing Resume...";
+ btn.textContent = "Analyzing Resume...";
+
  result.classList.remove("hidden");
- result.innerHTML = "<div class='card'>Reviewing your resume...</div>";
+
+ result.innerHTML =
+  "<div class='card'>Analyzing your resume...</div>";
+
 
  try {
+
+  const extractedText = await extractPDF(file);
+
+  if (!extractedText.trim()) {
+   throw new Error("No readable text found in this PDF.");
+  }
+
+  const resume = normalize(extractedText);
+
+  const lines = jobText.split(/\n/);
+  let section = "essential";
+
+  let preferredText = "";
+  let essentialText = "";
+  let otherText = "";
+
+  const preferredHeading =
+   /\b(preferred|desirable|nice to have|good to have|bonus|added advantage|optional|desired)\b/i;
+
+  const essentialHeading =
+   /\b(required skills|required qualifications|must have|mandatory|essential skills|minimum requirements|qualifications required)\b/i;
+
+  const otherHeading =
+   /^\s*(responsibilities|job description|about the role|role overview|what you will do|benefits|we offer|company overview|about us)\s*:?\s*$/i;
+
+
+  lines.forEach(line => {
+
+   if (preferredHeading.test(line)) {
+    section = "preferred";
+   }
+   else if (essentialHeading.test(line)) {
+    section = "essential";
+   }
+   else if (otherHeading.test(line)) {
+    section = "other";
+   }
+
+   if (section === "preferred") {
+    preferredText += " " + line;
+   }
+   else if (section === "essential") {
+    essentialText += " " + line;
+   }
+   else {
+    otherText += " " + line;
+   }
+
+  });
+
+
+  const preferredClean = normalize(preferredText);
+
+  const essentialClean = normalize(essentialText);
+
+
+  const foundSkills = [...new Set(
+   skills.filter(skill =>
+    normalize(jobText).includes(normalize(skill))
+   )
+  )];
+
+
+  const essential = [];
+  const preferred = [];
+
+  foundSkills.forEach(skill => {
+
+   const term = normalize(skill);
+
+   if (
+    preferredClean.includes(term) &&
+    !essentialClean.includes(term)
+   ) {
+    preferred.push(skill);
+   }
+   else {
+    essential.push(skill);
+   }
+
+  });
+
+
+  function isMatched(skill) {
+   return resume.includes(normalize(skill));
+  }
+
+
+  const matchedEssential =
+   essential.filter(isMatched);
+
+  const missingEssential =
+   essential.filter(skill => !isMatched(skill));
+
+  const matchedPreferred =
+   preferred.filter(isMatched);
+
+  const missingPreferred =
+   preferred.filter(skill => !isMatched(skill));
+
+
+  const hasExperience =
+   /\b(experience|employment|work history|professional background)\b/i.test(resume);
+
+  const hasEducation =
+   /\b(education|bachelor|master|degree|diploma|university|college)\b/i.test(resume);
+
+  const hasProjects =
+   /\b(projects|project experience|portfolio)\b/i.test(resume);
+
+  const hasAchievements =
+   /\b(achieved|increased|reduced|improved|generated|delivered|saved|awarded|led|accomplished)\b/i.test(resume);
+
+  const hasNumbers =
+   /\b\d+%|\b\d+\+|\b\d+\s*(years|months|clients|projects|employees|users|sales)\b/i.test(resume);
+
+
+  const wordCount = resume.split(/\s+/).filter(Boolean).length;
+
+
+  const qualityChecks = [
+   hasExperience,
+   hasEducation,
+   hasProjects,
+   hasAchievements,
+   hasNumbers
+  ];
+
+  const qualityScore =
+   qualityChecks.filter(Boolean).length / 5 * 10;
+
+
+  let score = null;
+
+  let scoringExplanation = "";
+
+
+  if (essential.length && preferred.length) {
+
+   score = Math.round(
+    matchedEssential.length / essential.length * 70 +
+    matchedPreferred.length / preferred.length * 20 +
+    qualityScore
+   );
+
+   scoringExplanation =
+    "Essential skills 70%, preferred skills 20%, resume quality 10%.";
+
+  }
+  else if (essential.length) {
+
+   score = Math.round(
+    matchedEssential.length / essential.length * 90 +
+    qualityScore
+   );
+
+   scoringExplanation =
+    "Essential skills 90%, resume quality 10%.";
+
+  }
+  else if (preferred.length) {
+
+   score = Math.round(
+    matchedPreferred.length / preferred.length * 90 +
+    qualityScore
+   );
+
+   scoringExplanation =
+    "Preferred skills 90%, resume quality 10%.";
+
+  }
+
+
+  const suggestions = [];
+
+  if (missingEssential.length) {
+   suggestions.push(
+    "Review missing essential skills. Add them only if you genuinely possess them: " +
+    missingEssential.join(", ")
+   );
+  }
+
+  if (missingPreferred.length) {
+   suggestions.push(
+    "Consider highlighting these preferred skills if you possess them: " +
+    missingPreferred.join(", ")
+   );
+  }
+
+  if (!hasExperience) {
+   suggestions.push("Add a Professional Experience section.");
+  }
+
+  if (!hasEducation) {
+   suggestions.push("Include your educational qualifications.");
+  }
+
+  if (!hasProjects) {
+   suggestions.push("Add relevant projects demonstrating your abilities.");
+  }
+
+  if (!hasAchievements) {
+   suggestions.push("Include specific professional achievements.");
+  }
+
+  if (!hasNumbers) {
+   suggestions.push("Where accurate, include measurable results.");
+  }
+
+  if (wordCount < 100) {
+   suggestions.push("Check whether all PDF pages were extracted correctly.");
+  }
+
+  if (!suggestions.length) {
+   suggestions.push("Continue tailoring your achievements to the job.");
+  }
+
+
+  function status(found) {
+   return found
+    ? "<span class='good'>Detected ✓</span>"
+    : "<span class='bad'>Not detected ✗</span>";
+  }
+
+
+  function list(items) {
+   return items.length
+    ? escapeHTML(items.join(", "))
+    : "None detected.";
+  }
+
+
+  result.innerHTML = `
+
+   <div class="card">
+
+    <h2>Resume Analysis Complete</h2>
+
+    ${score === null
+     ? "<h2 class='bad'>Score unavailable</h2>"
+     : `<div class="score">${score}%</div>`
+    }
+
+    <p style="text-align:center">
+     Overall Resume Compatibility
+    </p>
+
+    <p class="muted" style="text-align:center">
+     ${foundSkills.length} relevant skills identified.
+    </p>
+
+   </div>
+
+
+   <div class="card">
+
+    <h3>Essential Skills — 70%</h3>
+
+    <p>Matched: ${matchedEssential.length} of ${essential.length}</p>
+
+    <p class="good">${list(matchedEssential)}</p>
+
+    <h3 class="bad">Missing Essential Skills</h3>
+
+    <p>${list(missingEssential)}</p>
+
+   </div>
+
+
+   <div class="card">
+
+    <h3>Preferred Skills — 20%</h3>
+
+    <p>Matched: ${matchedPreferred.length} of ${preferred.length}</p>
+
+    <p class="good">${list(matchedPreferred)}</p>
+
+    <h3 class="bad">Missing Preferred Skills</h3>
+
+    <p>${list(missingPreferred)}</p>
+
+   </div>
+
+
+   <div class="card">
+
+    <h3>Resume Quality — 10%</h3>
+
+    <p>Experience: ${status(hasExperience)}</p>
+    <p>Education: ${status(hasEducation)}</p>
+    <p>Projects: ${status(hasProjects)}</p>
+    <p>Achievements: ${status(hasAchievements)}</p>
+    <p>Measurable Results: ${status(hasNumbers)}</p>
+
+    <p>Quality Score: ${Math.round(qualityScore)}/10</p>
+
+   </div>
+
+
+   <div class="card">
+
+    <h3>Resume Readability</h3>
+
+    <p>Approximately ${wordCount} words extracted.</p>
+
+   </div>
+
+
+   <div class="card">
+
+    <h3>Improvement Recommendations</h3>
+
+    <ul>
+     ${suggestions.map(item =>
+      "<li>" + escapeHTML(item) + "</li>"
+     ).join("")}
+    </ul>
+
+   </div>
+
+
+   <div class="card">
+
+    <h3>How Your Score Works</h3>
+
+    <p>${escapeHTML(scoringExplanation)}</p>
+
+    <p class="muted">
+     This is a prototype scoring model, not an industry-standard ATS formula.
+    </p>
+
+   </div>
+
+
+   <div class="card">
+
+    <h3>Important Information</h3>
+
+    <p class="muted">
+     This is a rule-based assessment, not a genuine AI assessment.
+     It does not guarantee ATS compatibility or employment.
+    </p>
+
+   </div>
+
+  `;
+
+ }
+ catch(error) {
+
+  result.innerHTML = `
+   <div class="card">
+    <h3 class="bad">Analysis Error</h3>
+    <p>${escapeHTML(error.message)}</p>
+   </div>
+  `;
+
+ }
+ finally {
+
+  btn.disabled = false;
+  btn.textContent = "Analyze My Resume →";
+
+ }
+
+}
+ // ============================================
+// RESUME DOCTOR
+// ============================================
+
+
+// IMPROVE WEAK SENTENCES
+
+function improveSentence(sentence) {
+
+ const replacements = [
+  {
+   pattern: /\bworked on\b/gi,
+   replacement: "Contributed to"
+  },
+  {
+   pattern: /\bresponsible for\b/gi,
+   replacement: "Managed"
+  },
+  {
+   pattern: /\bhelped\b/gi,
+   replacement: "Supported"
+  },
+  {
+   pattern: /\bdid\b/gi,
+   replacement: "Executed"
+  },
+  {
+   pattern: /\bworked with\b/gi,
+   replacement: "Collaborated with"
+  },
+  {
+   pattern: /\bparticipated in\b/gi,
+   replacement: "Contributed to"
+  },
+  {
+   pattern: /\bhandled\b/gi,
+   replacement: "Managed"
+  },
+  {
+   pattern: /\bmade\b/gi,
+   replacement: "Developed"
+  },
+  {
+   pattern: /\bwas involved in\b/gi,
+   replacement: "Contributed to"
+  },
+  {
+   pattern: /\bused\b/gi,
+   replacement: "Utilized"
+  },
+  {
+   pattern: /\bgot\b/gi,
+   replacement: "Achieved"
+  },
+  {
+   pattern: /\bperformed\b/gi,
+   replacement: "Executed"
+  }
+ ];
+
+ let improved = sentence;
+
+ replacements.forEach(item => {
+  improved = improved.replace(
+   item.pattern,
+   item.replacement
+  );
+ });
+
+ return improved;
+}
+
+
+// FIND WEAK SENTENCES
+
+function findWeakSentences(text) {
+
+ const sentences = text
+  .replace(/\r/g, "\n")
+  .split(/(?<=[.!?])\s+|\n+/)
+  .map(sentence => sentence.trim())
+  .filter(sentence => sentence.length > 20);
+
+ const weakWords = [
+  "worked on",
+  "responsible for",
+  "helped",
+  "did",
+  "worked with",
+  "participated in",
+  "handled",
+  "made",
+  "was involved in",
+  "used",
+  "got",
+  "performed",
+  "good at",
+  "hardworking",
+  "team player",
+  "duties included"
+ ];
+
+ const results = [];
+
+ sentences.forEach(sentence => {
+
+  const lower = sentence.toLowerCase();
+
+  const found = weakWords.some(word =>
+   lower.includes(word)
+  );
+
+  if (found) {
+
+   results.push({
+    original: sentence,
+    improved: improveSentence(sentence)
+   });
+
+  }
+
+ });
+
+ return results;
+}
+
+
+// REVIEW RESUME
+
+async function reviewResume() {
+
+ const file = document.getElementById("doctorResume").files[0];
+
+ const result = document.getElementById("doctorResult");
+
+ const btn = document.getElementById("doctorBtn");
+
+
+ if (!file) {
+  alert("Please upload your PDF resume.");
+  return;
+ }
+
+ if (
+  file.type !== "application/pdf" &&
+  !file.name.toLowerCase().endsWith(".pdf")
+ ) {
+  alert("Please upload a PDF file.");
+  return;
+ }
+
+ if (file.size > 5 * 1024 * 1024) {
+  alert("Your PDF must be smaller than 5 MB.");
+  return;
+ }
+
+
+ btn.disabled = true;
+ btn.textContent = "Reviewing Resume...";
+
+ result.classList.remove("hidden");
+
+ result.innerHTML = `
+  <div class="card">
+   Reviewing your resume...
+  </div>
+ `;
+
+
+ try {
+
   const text = await extractPDF(file);
 
   if (!text.trim()) {
@@ -258,133 +1379,389 @@ async function reviewResume() {
 
   const weakSentences = findWeakSentences(text);
 
+
   if (!weakSentences.length) {
+
    result.innerHTML = `
     <div class="card">
-     <h2>Review Complete</h2>
-     <p class="good">No common weak phrases were detected.</p>
-     <p class="muted">This does not mean the resume is perfect. Review your achievements, clarity and measurable results.</p>
-    </div>`;
+
+     <h2>Resume Review Complete</h2>
+
+     <p class="good">
+      No predefined weak phrases were detected.
+     </p>
+
+     <p class="muted">
+      This does not guarantee that every sentence is
+      strong or professionally written.
+     </p>
+
+    </div>
+   `;
+
    return;
   }
 
+
   result.innerHTML = `
+
    <div class="card">
+
     <h2>Resume Doctor Results</h2>
-    <p>We found ${weakSentences.length} sentence(s) containing common weak phrases.</p>
-    <p class="muted">The suggested wording is rule-based, not AI-generated. Review every suggestion and make sure it accurately reflects your work.</p>
+
+    <p>
+     Found ${weakSentences.length}
+     sentences containing phrases that could be improved.
+    </p>
+
+    <p class="muted">
+     Review each suggestion before using it.
+     The suggested wording may need adjustment to
+     accurately reflect your real responsibilities.
+    </p>
+
    </div>
-   ${weakSentences.map((sentence, index) => `
-    <div class="result-item">
-     <h3>Suggestion ${index + 1}</h3>
-     <label>Original sentence</label>
-     <textarea readonly>${escapeHTML(sentence)}</textarea>
-     <label>Suggested improvement</label>
-     <textarea id="improved${index}">${escapeHTML(improveSentence(sentence))}</textarea>
-     <button class="copy-button" onclick="copyText('improved${index}')">Copy Suggestion</button>
-    </div>
-   `).join("")}
+
+
+   <div class="card">
+
+    <h3>Original and Improved Sentences</h3>
+
+    ${weakSentences.map((item, index) => `
+
+     <div class="result-item">
+
+      <h3>Suggestion ${index + 1}</h3>
+
+      <label>Original sentence</label>
+
+      <textarea readonly>${escapeHTML(item.original)}</textarea>
+
+      <label>Suggested improvement</label>
+
+      <textarea
+       id="suggestion${index}"
+      >${escapeHTML(item.improved)}</textarea>
+
+      <button
+       class="copy-button"
+       type="button"
+       onclick="copySuggestion(${index})"
+      >
+       Copy Improved Sentence
+      </button>
+
+     </div>
+
+    `).join("")}
+
+   </div>
+
+
+   <div class="card">
+
+    <h3>Important</h3>
+
+    <p class="muted">
+     Resume Doctor uses predefined phrase replacements.
+     It does not understand the full context of your
+     career or verify the accuracy of achievements.
+     Always review suggestions before adding them
+     to your resume.
+    </p>
+
+   </div>
+
   `;
- } catch(error) {
+
+ }
+ catch(error) {
+
   result.innerHTML = `
    <div class="card">
+
     <h3 class="bad">Review Error</h3>
+
     <p>${escapeHTML(error.message)}</p>
-   </div>`;
- } finally {
+
+   </div>
+  `;
+
+ }
+ finally {
+
   btn.disabled = false;
   btn.textContent = "Review My Resume →";
+
  }
+
 }
 
-// COPY TEXT
-async function copyText(id) {
- const field = document.getElementById(id);
 
- try {
-  await navigator.clipboard.writeText(field.value);
-  alert("Copied successfully!");
- } catch(error) {
-  field.select();
-  document.execCommand("copy");
-  alert("Copied successfully!");
- }
-}
+// COPY SUGGESTION
 
-// RESUME BUILDER
-function getField(id) {
- return document.getElementById(id).value.trim();
-}
+function copySuggestion(index) {
 
-function makeResumeSection(title, content) {
- if (!content) return "";
+ const field = document.getElementById(
+  "suggestion" + index
+ );
 
- return `
-  <section>
-   <h2>${escapeHTML(title)}</h2>
-   <p class="resume-content">${escapeHTML(content)}</p>
-  </section>`;
-}
-
-function generateResume() {
- const name = getField("builderName");
-
- if (!name) {
-  alert("Please enter your full name.");
-  document.getElementById("builderName").focus();
+ if (!field) {
   return;
  }
 
- const role = getField("builderRole");
- const email = getField("builderEmail");
- const phone = getField("builderPhone");
- const location = getField("builderLocation");
+ field.select();
 
- const contact = [email, phone, location]
-  .filter(Boolean)
-  .map(escapeHTML)
-  .join(" | ");
+ if (navigator.clipboard && window.isSecureContext) {
 
- const summary = getField("builderSummary");
- const experience = getField("builderExperience");
- const education = getField("builderEducation");
- const skillsText = getField("builderSkills");
- const projects = getField("builderProjects");
- const certifications = getField("builderCertifications");
+  navigator.clipboard.writeText(field.value)
+   .then(() => alert("Suggestion copied."))
+   .catch(() => {
+    document.execCommand("copy");
+    alert("Suggestion copied.");
+   });
 
- const preview = document.getElementById("resumePreviewContent");
+ }
+ else {
 
- preview.innerHTML = `
-  <h1>${escapeHTML(name)}</h1>
-  ${role ? `<p style="text-align:center;font-weight:bold">${escapeHTML(role)}</p>` : ""}
-  ${contact ? `<div class="preview-contact">${contact}</div>` : ""}
-  ${makeResumeSection("PROFESSIONAL SUMMARY", summary)}
-  ${makeResumeSection("WORK EXPERIENCE", experience)}
-  ${makeResumeSection("EDUCATION", education)}
-  ${makeResumeSection("SKILLS", skillsText)}
-  ${makeResumeSection("PROJECTS", projects)}
-  ${makeResumeSection("CERTIFICATIONS & ACHIEVEMENTS", certifications)}
+  document.execCommand("copy");
+
+  alert("Suggestion copied.");
+
+ }
+
+}
+
+
+// ============================================
+// RESUME BUILDER
+// ============================================
+
+
+// READ BUILDER INPUT
+
+function getBuilderValue(id) {
+
+ const element = document.getElementById(id);
+
+ return element ? element.value.trim() : "";
+
+}
+
+
+// CREATE PREVIEW SECTION
+
+function createPreviewSection(title, content) {
+
+ if (!content) {
+  return "";
+ }
+
+ return `
+  <div class="preview-section">
+
+   <h2>${escapeHTML(title)}</h2>
+
+   <p>${escapeHTML(content)}</p>
+
+  </div>
  `;
 
- document.getElementById("builderPreview").classList.remove("hidden");
- document.getElementById("builderPreview").scrollIntoView({
-  behavior: "smooth",
-  block: "start"
- });
 }
- // BUTTON EVENTS
-document.getElementById("analyzeBtn").addEventListener("click", analyze);
 
-document.getElementById("doctorBtn").addEventListener("click", reviewResume);
 
-document.getElementById("generateResumeBtn").addEventListener(
- "click",
- generateResume
-);
+// GENERATE RESUME
 
-document.getElementById("printResumeBtn").addEventListener("click", () => {
- window.print();
-});
+function generateResume() {
+
+ const name = getBuilderValue("builderName");
+
+ if (!name) {
+
+  alert("Please enter your full name.");
+
+  document.getElementById("builderName").focus();
+
+  return;
+
+ }
+
+
+ const title = getBuilderValue("builderTitle");
+
+ const email = getBuilderValue("builderEmail");
+
+ const phone = getBuilderValue("builderPhone");
+
+ const location = getBuilderValue("builderLocation");
+
+ const summary = getBuilderValue("builderSummary");
+
+ const experience = getBuilderValue("builderExperience");
+
+ const education = getBuilderValue("builderEducation");
+
+ const skillsText = getBuilderValue("builderSkills");
+
+ const projects = getBuilderValue("builderProjects");
+
+ const certifications =
+  getBuilderValue("builderCertifications");
+
+
+ const contact = [
+  email,
+  phone,
+  location
+ ].filter(Boolean);
+
+
+ let skillsHTML = "";
+
+ if (skillsText) {
+
+  const skillItems = skillsText
+   .split(/[,;\n]+/)
+   .map(item => item.trim())
+   .filter(Boolean);
+
+  skillsHTML = `
+   <div class="preview-section">
+
+    <h2>Skills</h2>
+
+    <ul>
+     ${skillItems.map(skill =>
+      `<li>${escapeHTML(skill)}</li>`
+     ).join("")}
+    </ul>
+
+   </div>
+  `;
+
+ }
+
+
+ const preview = document.getElementById("resumePreview");
+
+
+ preview.innerHTML = `
+
+  <div class="preview-header">
+
+   <h1>${escapeHTML(name)}</h1>
+
+   ${title
+    ? `<h3>${escapeHTML(title)}</h3>`
+    : ""
+   }
+
+   <div class="preview-contact">
+    ${contact.map(item =>
+     escapeHTML(item)
+    ).join(" | ")}
+   </div>
+
+  </div>
+
+
+  ${createPreviewSection(
+   "Professional Summary",
+   summary
+  )}
+
+
+  ${createPreviewSection(
+   "Work Experience",
+   experience
+  )}
+
+
+  ${createPreviewSection(
+   "Education",
+   education
+  )}
+
+
+  ${skillsHTML}
+
+
+  ${createPreviewSection(
+   "Projects",
+   projects
+  )}
+
+
+  ${createPreviewSection(
+   "Certifications & Achievements",
+   certifications
+  )}
+
+ `;
+
+
+ document.getElementById("builderOutput")
+  .classList.remove("hidden");
+
+
+ document.getElementById("builderOutput")
+  .scrollIntoView({
+   behavior: "smooth",
+   block: "start"
+  });
+
+}
+
+
+// ============================================
+// BUILDER BUTTONS
+// ============================================
+
+
+document
+ .getElementById("generateResumeBtn")
+ .addEventListener("click", generateResume);
+
+
+document
+ .getElementById("printResumeBtn")
+ .addEventListener("click", function() {
+
+  window.print();
+
+ });
+
+
+document
+ .getElementById("editResumeBtn")
+ .addEventListener("click", function() {
+
+  document.getElementById("builderName").focus();
+
+  document.getElementById("builderSection")
+   .scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+   });
+
+ });
+
+
+// ============================================
+// CONNECT ORIGINAL BUTTONS
+// ============================================
+
+
+document
+ .getElementById("analyzeBtn")
+ .addEventListener("click", analyze);
+
+
+document
+ .getElementById("doctorBtn")
+ .addEventListener("click", reviewResume);
+
+
 </script>
 
 </body>
