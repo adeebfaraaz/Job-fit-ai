@@ -7,9 +7,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-7E1LV3W452');
 </script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -630,7 +630,26 @@ footer {
 </div>
 
 <script>
- // PDF WORKER
+
+// ============================================
+// GOOGLE ANALYTICS EVENT TRACKING
+// ============================================
+
+function trackJobFitEvent(eventName) {
+
+ if (typeof gtag === "function") {
+
+  gtag("event", eventName, {
+   platform: "JobFit AI"
+  });
+
+ }
+
+}
+
+
+// PDF WORKER
+
 pdfjsLib.GlobalWorkerOptions.workerSrc =
 "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
@@ -797,7 +816,9 @@ function normalize(text) {
 }
 
 
+// ============================================
 // RESUME ANALYZER
+// ============================================
 
 async function analyze() {
 
@@ -1190,6 +1211,9 @@ async function analyze() {
 
   `;
 
+  // GA4: Successful Resume Analysis
+  trackJobFitEvent("resume_analysis");
+
  }
  catch(error) {
 
@@ -1209,7 +1233,9 @@ async function analyze() {
  }
 
 }
- // ============================================
+
+
+// ============================================
 // RESUME DOCTOR
 // ============================================
 
@@ -1408,6 +1434,9 @@ async function reviewResume() {
     </div>
    `;
 
+   // GA4: Successful Resume Doctor Review
+   trackJobFitEvent("resume_doctor");
+
    return;
   }
 
@@ -1482,6 +1511,9 @@ async function reviewResume() {
    </div>
 
   `;
+
+  // GA4: Successful Resume Doctor Review
+  trackJobFitEvent("resume_doctor");
 
  }
  catch(error) {
@@ -1713,6 +1745,10 @@ function generateResume() {
   .classList.remove("hidden");
 
 
+ // GA4: Successful Resume Builder Generation
+ trackJobFitEvent("resume_builder");
+
+
  document.getElementById("builderOutput")
   .scrollIntoView({
    behavior: "smooth",
@@ -1735,6 +1771,9 @@ document
 document
  .getElementById("printResumeBtn")
  .addEventListener("click", function() {
+
+  // GA4: PDF Print / Save Action Initiated
+  trackJobFitEvent("resume_download");
 
   window.print();
 
