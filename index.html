@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <!-- Google Analytics 4 -->
+
+<!-- GOOGLE ANALYTICS 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7E1LV3W452"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-7E1LV3W452');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-7E1LV3W452');
 </script>
 
 <meta charset="UTF-8">
@@ -18,6 +19,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <style>
+
 * {
  box-sizing: border-box;
 }
@@ -178,7 +180,7 @@ footer {
  padding: 20px 5px;
 }
 
-/* RESUME BUILDER STYLES */
+/* RESUME BUILDER */
 
 .builder-grid {
  display: grid;
@@ -272,7 +274,55 @@ footer {
  background: #475569;
 }
 
+/* RECOMMENDED JOB ROLES */
+
+.job-recommendation {
+ background: #0f172a;
+ border: 1px solid #334155;
+ border-radius: 12px;
+ padding: 18px;
+ margin: 15px 0;
+}
+
+.job-recommendation h3 {
+ color: #38bdf8;
+ margin-bottom: 8px;
+}
+
+.job-match {
+ display: inline-block;
+ background: #064e3b;
+ color: #4ade80;
+ padding: 6px 11px;
+ border-radius: 20px;
+ font-size: 13px;
+ font-weight: bold;
+ margin: 5px 0 12px;
+}
+
+.skill-tag {
+ display: inline-block;
+ background: #26364c;
+ color: #cbd5e1;
+ padding: 6px 9px;
+ border-radius: 6px;
+ margin: 4px 3px 4px 0;
+ font-size: 12px;
+}
+
+.skill-tag.missing {
+ background: #42232d;
+ color: #fda4af;
+}
+
+.recommendation-note {
+ color: #94a3b8;
+ font-size: 13px;
+ line-height: 1.6;
+}
+
 @media(max-width: 600px) {
+
  .nav {
   flex-direction: column;
  }
@@ -288,11 +338,13 @@ footer {
  .preview {
   padding: 22px;
  }
+
 }
 
 /* PRINT FORMATTING */
 
 @media print {
+
  body {
   background: white !important;
   color: black !important;
@@ -329,7 +381,9 @@ footer {
   size: A4;
   margin: 0;
  }
+
 }
+
 </style>
 </head>
 
@@ -338,11 +392,14 @@ footer {
 <div class="container">
 
 <header>
+
  <h1>JobFit <span>AI</span></h1>
+
  <p>
   Understand your resume. Improve your profile.
   Move closer to your career goals.
  </p>
+
 </header>
 
 <!-- NAVIGATION -->
@@ -378,6 +435,7 @@ footer {
 <div id="analyzerSection" class="section active">
 
  <div class="card">
+
   <h2>Resume Analyzer</h2>
 
   <p class="muted">
@@ -476,98 +534,131 @@ footer {
   <div class="builder-grid">
 
    <div class="full-width">
+
     <label for="builderName">Full Name *</label>
+
     <input
      id="builderName"
      type="text"
      placeholder="e.g. Alex Morgan"
     >
+
    </div>
 
    <div class="full-width">
+
     <label for="builderTitle">Professional Title</label>
+
     <input
      id="builderTitle"
      type="text"
      placeholder="e.g. Software Developer"
     >
+
    </div>
 
    <div>
+
     <label for="builderEmail">Email Address</label>
+
     <input
      id="builderEmail"
      type="email"
      placeholder="you@example.com"
     >
+
    </div>
 
    <div>
+
     <label for="builderPhone">Phone Number</label>
+
     <input
      id="builderPhone"
      type="tel"
      placeholder="+91 98765 43210"
     >
+
    </div>
 
    <div class="full-width">
+
     <label for="builderLocation">City / Location</label>
+
     <input
      id="builderLocation"
      type="text"
      placeholder="e.g. Hyderabad, India"
     >
+
    </div>
 
    <div class="full-width">
+
     <label for="builderSummary">Professional Summary</label>
+
     <textarea
      id="builderSummary"
      placeholder="Write a short professional introduction..."
     ></textarea>
+
    </div>
 
    <div class="full-width">
+
     <label for="builderExperience">Work Experience</label>
+
     <textarea
      id="builderExperience"
      placeholder="Job Title | Company | Dates&#10;Describe your responsibilities and achievements..."
     ></textarea>
+
    </div>
 
    <div class="full-width">
+
     <label for="builderEducation">Education</label>
+
     <textarea
      id="builderEducation"
      placeholder="Degree | Institution | Graduation Year"
     ></textarea>
+
    </div>
 
    <div class="full-width">
+
     <label for="builderSkills">Skills</label>
+
     <textarea
      id="builderSkills"
      placeholder="Separate your skills with commas. Example: Communication, Python, Excel, Project Management"
     ></textarea>
+
    </div>
 
    <div class="full-width">
+
     <label for="builderProjects">Projects</label>
+
     <textarea
      id="builderProjects"
      placeholder="Project name&#10;Describe what you built or accomplished..."
     ></textarea>
+
    </div>
 
    <div class="full-width">
+
     <label for="builderCertifications">
      Certifications & Achievements
     </label>
+
     <textarea
      id="builderCertifications"
      placeholder="Certifications, awards and achievements..."
     ></textarea>
+
    </div>
 
   </div>
@@ -654,9 +745,12 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 
+// ============================================
 // SKILLS DATABASE
+// ============================================
 
 const skills = [
+
 "javascript","python","java","html","css","react",
 "node.js","sql","mysql","mongodb","excel",
 "power bi","tableau","communication","leadership",
@@ -683,11 +777,13 @@ const skills = [
 "time management","critical thinking","adaptability",
 "negotiation","public speaking","research",
 "communication skills"
+
 ];
 
 
+// ============================================
 // SHARED PDF EXTRACTION
-// PRESERVES PDF LINE BREAKS
+// ============================================
 
 async function extractPDF(file) {
 
@@ -753,10 +849,13 @@ async function extractPDF(file) {
  }
 
  return fullText;
+
 }
 
 
+// ============================================
 // HTML SAFETY
+// ============================================
 
 function escapeHTML(text) {
 
@@ -777,7 +876,9 @@ function escapeHTML(text) {
 }
 
 
+// ============================================
 // NAVIGATION
+// ============================================
 
 function showSection(name) {
 
@@ -802,7 +903,9 @@ function showSection(name) {
 }
 
 
+// ============================================
 // TEXT NORMALIZATION
+// ============================================
 
 function normalize(text) {
 
@@ -823,6 +926,7 @@ function normalize(text) {
 async function analyze() {
 
  const file = document.getElementById("resume").files[0];
+
  const jobText = document.getElementById("job").value.trim();
 
  const result = document.getElementById("result");
@@ -855,6 +959,7 @@ async function analyze() {
 
 
  btn.disabled = true;
+
  btn.textContent = "Analyzing Resume...";
 
  result.classList.remove("hidden");
@@ -874,10 +979,13 @@ async function analyze() {
   const resume = normalize(extractedText);
 
   const lines = jobText.split(/\n/);
+
   let section = "essential";
 
   let preferredText = "";
+
   let essentialText = "";
+
   let otherText = "";
 
   const preferredHeading =
@@ -928,7 +1036,9 @@ async function analyze() {
 
 
   const essential = [];
+
   const preferred = [];
+
 
   foundSkills.forEach(skill => {
 
@@ -1039,18 +1149,23 @@ async function analyze() {
 
   const suggestions = [];
 
+
   if (missingEssential.length) {
+
    suggestions.push(
     "Review missing essential skills. Add them only if you genuinely possess them: " +
     missingEssential.join(", ")
    );
+
   }
 
   if (missingPreferred.length) {
+
    suggestions.push(
     "Consider highlighting these preferred skills if you possess them: " +
     missingPreferred.join(", ")
    );
+
   }
 
   if (!hasExperience) {
@@ -1083,16 +1198,20 @@ async function analyze() {
 
 
   function status(found) {
+
    return found
     ? "<span class='good'>Detected ✓</span>"
     : "<span class='bad'>Not detected ✗</span>";
+
   }
 
 
   function list(items) {
+
    return items.length
     ? escapeHTML(items.join(", "))
     : "None detected.";
+
   }
 
 
@@ -1153,9 +1272,13 @@ async function analyze() {
     <h3>Resume Quality — 10%</h3>
 
     <p>Experience: ${status(hasExperience)}</p>
+
     <p>Education: ${status(hasEducation)}</p>
+
     <p>Projects: ${status(hasProjects)}</p>
+
     <p>Achievements: ${status(hasAchievements)}</p>
+
     <p>Measurable Results: ${status(hasNumbers)}</p>
 
     <p>Quality Score: ${Math.round(qualityScore)}/10</p>
@@ -1211,7 +1334,7 @@ async function analyze() {
 
   `;
 
-  // GA4: Successful Resume Analysis
+
   trackJobFitEvent("resume_analysis");
 
  }
@@ -1219,8 +1342,11 @@ async function analyze() {
 
   result.innerHTML = `
    <div class="card">
+
     <h3 class="bad">Analysis Error</h3>
+
     <p>${escapeHTML(error.message)}</p>
+
    </div>
   `;
 
@@ -1228,6 +1354,7 @@ async function analyze() {
  finally {
 
   btn.disabled = false;
+
   btn.textContent = "Analyze My Resume →";
 
  }
@@ -1245,66 +1372,82 @@ async function analyze() {
 function improveSentence(sentence) {
 
  const replacements = [
+
   {
    pattern: /\bworked on\b/gi,
    replacement: "Contributed to"
   },
+
   {
    pattern: /\bresponsible for\b/gi,
    replacement: "Managed"
   },
+
   {
    pattern: /\bhelped\b/gi,
    replacement: "Supported"
   },
+
   {
    pattern: /\bdid\b/gi,
    replacement: "Executed"
   },
+
   {
    pattern: /\bworked with\b/gi,
    replacement: "Collaborated with"
   },
+
   {
    pattern: /\bparticipated in\b/gi,
    replacement: "Contributed to"
   },
+
   {
    pattern: /\bhandled\b/gi,
    replacement: "Managed"
   },
+
   {
    pattern: /\bmade\b/gi,
    replacement: "Developed"
   },
+
   {
    pattern: /\bwas involved in\b/gi,
    replacement: "Contributed to"
   },
+
   {
    pattern: /\bused\b/gi,
    replacement: "Utilized"
   },
+
   {
    pattern: /\bgot\b/gi,
    replacement: "Achieved"
   },
+
   {
    pattern: /\bperformed\b/gi,
    replacement: "Executed"
   }
+
  ];
 
  let improved = sentence;
 
  replacements.forEach(item => {
+
   improved = improved.replace(
    item.pattern,
    item.replacement
   );
+
  });
 
  return improved;
+
 }
 
 
@@ -1319,6 +1462,7 @@ function findWeakSentences(text) {
   .filter(sentence => sentence.length > 20);
 
  const weakWords = [
+
   "worked on",
   "responsible for",
   "helped",
@@ -1335,6 +1479,7 @@ function findWeakSentences(text) {
   "hardworking",
   "team player",
   "duties included"
+
  ];
 
  const results = [];
@@ -1350,8 +1495,11 @@ function findWeakSentences(text) {
   if (found) {
 
    results.push({
+
     original: sentence,
+
     improved: improveSentence(sentence)
+
    });
 
   }
@@ -1359,10 +1507,463 @@ function findWeakSentences(text) {
  });
 
  return results;
+
 }
 
 
+// ============================================
+// JOB ROLE DATABASE
+// ============================================
+
+const jobRoles = [
+
+ {
+  title: "Frontend Developer",
+
+  description:
+   "Builds the visual interfaces and user experiences of websites and applications.",
+
+  required: ["html", "css", "javascript"],
+
+  preferred: ["react", "angular", "vue", "typescript", "figma", "git"]
+
+ },
+
+ {
+  title: "Backend Developer",
+
+  description:
+   "Develops server-side systems, APIs, databases and application logic.",
+
+  required: ["python", "java", "sql"],
+
+  preferred: ["node.js", "express", "mongodb", "mysql", "rest api", "docker", "git"]
+
+ },
+
+ {
+  title: "Full Stack Developer",
+
+  description:
+   "Works across frontend interfaces and backend application systems.",
+
+  required: ["html", "css", "javascript", "sql"],
+
+  preferred: ["react", "node.js", "python", "mongodb", "git", "rest api"]
+
+ },
+
+ {
+  title: "Data Analyst",
+
+  description:
+   "Analyses data to identify trends, create reports and support business decisions.",
+
+  required: ["excel", "sql", "data analysis"],
+
+  preferred: ["power bi", "tableau", "python", "statistics", "google analytics"]
+
+ },
+
+ {
+  title: "Business Intelligence Analyst",
+
+  description:
+   "Creates dashboards and business reports using data and visualisation tools.",
+
+  required: ["excel", "power bi", "data analysis"],
+
+  preferred: ["sql", "tableau", "statistics", "python"]
+
+ },
+
+ {
+  title: "Business Analyst",
+
+  description:
+   "Studies business requirements, processes and operational problems.",
+
+  required: ["communication", "research", "problem solving"],
+
+  preferred: ["excel", "sql", "project management", "agile", "powerpoint"]
+
+ },
+
+ {
+  title: "Digital Marketing Specialist",
+
+  description:
+   "Plans and manages digital campaigns, online growth and marketing performance.",
+
+  required: ["marketing", "digital marketing", "seo"],
+
+  preferred: ["google analytics", "social media marketing", "content writing", "email marketing", "market research"]
+
+ },
+
+ {
+  title: "Sales Executive",
+
+  description:
+   "Develops customer relationships, identifies opportunities and supports revenue growth.",
+
+  required: ["sales", "communication", "negotiation"],
+
+  preferred: ["crm", "lead generation", "customer service", "business development"]
+
+ },
+
+ {
+  title: "Business Development Executive",
+
+  description:
+   "Identifies new business opportunities and develops commercial relationships.",
+
+  required: ["business development", "sales", "communication"],
+
+  preferred: ["lead generation", "negotiation", "crm", "market research"]
+
+ },
+
+ {
+  title: "HR Executive",
+
+  description:
+   "Supports employee administration, recruitment and human resources operations.",
+
+  required: ["human resources", "communication", "recruitment"],
+
+  preferred: ["talent acquisition", "payroll", "excel", "teamwork"]
+
+ },
+
+ {
+  title: "Recruitment Specialist",
+
+  description:
+   "Sources candidates, coordinates hiring and supports talent acquisition.",
+
+  required: ["recruitment", "communication", "human resources"],
+
+  preferred: ["talent acquisition", "customer relationship management", "negotiation"]
+
+ },
+
+ {
+  title: "Project Coordinator",
+
+  description:
+   "Coordinates project activities, communication, schedules and team progress.",
+
+  required: ["project management", "communication", "teamwork"],
+
+  preferred: ["excel", "agile", "scrum", "time management"]
+
+ },
+
+ {
+  title: "Customer Support Specialist",
+
+  description:
+   "Assists customers, resolves queries and supports customer satisfaction.",
+
+  required: ["customer service", "communication", "problem solving"],
+
+  preferred: ["crm", "teamwork", "adaptability"]
+
+ },
+
+ {
+  title: "Accountant",
+
+  description:
+   "Maintains financial records and supports accounting and reporting activities.",
+
+  required: ["accounting", "excel", "financial reporting"],
+
+  preferred: ["taxation", "auditing", "budgeting", "financial analysis"]
+
+ },
+
+ {
+  title: "Financial Analyst",
+
+  description:
+   "Evaluates financial information, prepares reports and supports financial planning.",
+
+  required: ["financial analysis", "excel", "accounting"],
+
+  preferred: ["budgeting", "financial reporting", "statistics", "powerpoint"]
+
+ },
+
+ {
+  title: "Operations Executive",
+
+  description:
+   "Supports business operations, process improvement and day-to-day coordination.",
+
+  required: ["operations management", "communication", "problem solving"],
+
+  preferred: ["excel", "project management", "supply chain", "teamwork"]
+
+ },
+
+ {
+  title: "Supply Chain Coordinator",
+
+  description:
+   "Supports inventory, procurement, logistics and supply chain activities.",
+
+  required: ["supply chain", "excel", "communication"],
+
+  preferred: ["operations management", "data analysis", "project management"]
+
+ }
+
+];
+
+
+// ============================================
+// JOB RECOMMENDATION ENGINE
+// ============================================
+
+function renderJobRecommendations(resumeText) {
+
+ const normalizedResume = normalize(resumeText);
+
+ const detectedSkills = skills.filter(skill =>
+
+  normalizedResume.includes(normalize(skill))
+
+ );
+
+ const uniqueSkills = [...new Set(detectedSkills)];
+
+ const container = document.createElement("div");
+
+ container.className = "card";
+
+ let html = `
+
+  <h2>Recommended Job Roles</h2>
+
+  <p class="muted">
+   Explore job roles based on the skills detected
+   in your uploaded resume.
+  </p>
+
+ `;
+
+
+ if (uniqueSkills.length < 2) {
+
+  html += `
+
+   <p class="bad">
+    Not enough recognised skills were detected
+    to make reliable job recommendations.
+   </p>
+
+   <p class="muted">
+    Add a clear Skills section and describe your
+    projects, education and work experience.
+    Upload your resume again after updating it.
+   </p>
+
+  `;
+
+  container.innerHTML = html;
+
+  return container;
+
+ }
+
+
+ const recommendations = jobRoles.map(role => {
+
+  const matched = role.required.filter(skill =>
+
+   normalizedResume.includes(normalize(skill))
+
+  );
+
+  const preferredMatched = role.preferred.filter(skill =>
+
+   normalizedResume.includes(normalize(skill))
+
+  );
+
+  const missing = [
+
+   ...role.required.filter(skill =>
+    !matched.includes(skill)
+   ),
+
+   ...role.preferred.filter(skill =>
+    !preferredMatched.includes(skill)
+   )
+
+  ];
+
+  const requiredScore =
+   matched.length / role.required.length * 70;
+
+  const preferredScore =
+   preferredMatched.length / role.preferred.length * 30;
+
+  const score = Math.round(
+   requiredScore + preferredScore
+  );
+
+  return {
+
+   ...role,
+
+   matched,
+
+   preferredMatched,
+
+   missing,
+
+   score,
+
+   matchedCount:
+    matched.length + preferredMatched.length
+
+  };
+
+ });
+
+
+ // Show roles with at least one detected matching skill.
+
+ const ranked = recommendations
+
+  .filter(role => role.matchedCount > 0)
+
+  .sort((a, b) => b.score - a.score)
+
+  .slice(0, 6);
+
+
+ if (!ranked.length) {
+
+  html += `
+
+   <p class="muted">
+    No suitable roles could be identified from the
+    recognised skills in this resume.
+   </p>
+
+  `;
+
+ } else {
+
+  html += ranked.map((role, index) => `
+
+   <div class="job-recommendation">
+
+    <h3>
+     ${index + 1}. ${escapeHTML(role.title)}
+    </h3>
+
+    <span class="job-match">
+     ${role.score}% keyword match
+    </span>
+
+    <p>
+     ${escapeHTML(role.description)}
+    </p>
+
+    <p>
+     <strong>Matching skills</strong>
+    </p>
+
+    <div>
+
+     ${
+      [...role.matched, ...role.preferredMatched]
+       .map(skill =>
+
+        `<span class="skill-tag">${escapeHTML(skill)}</span>`
+
+       ).join("")
+     }
+
+    </div>
+
+    ${
+     role.missing.length
+
+      ? `
+
+       <p>
+        <strong>
+         Skills that may strengthen your profile
+        </strong>
+       </p>
+
+       <div>
+
+        ${role.missing.map(skill =>
+
+         `<span class="skill-tag missing">${escapeHTML(skill)}</span>`
+
+        ).join("")}
+
+       </div>
+
+      `
+
+      : `
+
+       <p class="good">
+        All listed role skills were detected in your resume.
+       </p>
+
+      `
+
+    }
+
+   </div>
+
+  `).join("");
+
+ }
+
+
+ html += `
+
+  <p class="recommendation-note">
+
+   <strong>Important:</strong>
+
+   These are preliminary keyword-based recommendations,
+   not live job vacancies. Match percentages are calculated
+   using this platform's predefined role database.
+
+   They do not establish your experience, qualifications
+   or eligibility for a job.
+
+   A missing skill may simply not have been detected
+   in your PDF.
+
+  </p>
+
+ `;
+
+
+ container.innerHTML = html;
+
+ return container;
+
+}
+
+
+// ============================================
 // REVIEW RESUME
+// ============================================
 
 async function reviewResume() {
 
@@ -1374,33 +1975,45 @@ async function reviewResume() {
 
 
  if (!file) {
+
   alert("Please upload your PDF resume.");
+
   return;
+
  }
 
  if (
   file.type !== "application/pdf" &&
   !file.name.toLowerCase().endsWith(".pdf")
  ) {
+
   alert("Please upload a PDF file.");
+
   return;
+
  }
 
  if (file.size > 5 * 1024 * 1024) {
+
   alert("Your PDF must be smaller than 5 MB.");
+
   return;
+
  }
 
 
  btn.disabled = true;
+
  btn.textContent = "Reviewing Resume...";
 
  result.classList.remove("hidden");
 
  result.innerHTML = `
+
   <div class="card">
    Reviewing your resume...
   </div>
+
  `;
 
 
@@ -1409,15 +2022,24 @@ async function reviewResume() {
   const text = await extractPDF(file);
 
   if (!text.trim()) {
+
    throw new Error("No readable text found in this PDF.");
+
   }
+
 
   const weakSentences = findWeakSentences(text);
 
 
+  // BUILD RESUME REVIEW RESULTS
+
+  let reviewHTML = "";
+
+
   if (!weakSentences.length) {
 
-   result.innerHTML = `
+   reviewHTML = `
+
     <div class="card">
 
      <h2>Resume Review Complete</h2>
@@ -1432,93 +2054,115 @@ async function reviewResume() {
      </p>
 
     </div>
+
    `;
 
-   // GA4: Successful Resume Doctor Review
-   trackJobFitEvent("resume_doctor");
+  } else {
 
-   return;
+   reviewHTML = `
+
+    <div class="card">
+
+     <h2>Resume Doctor Results</h2>
+
+     <p>
+      Found ${weakSentences.length}
+      sentences containing phrases that could be improved.
+     </p>
+
+     <p class="muted">
+      Review each suggestion before using it.
+      Suggested wording may need adjustment to accurately
+      reflect your real responsibilities.
+     </p>
+
+    </div>
+
+
+    <div class="card">
+
+     <h3>Original and Improved Sentences</h3>
+
+     ${weakSentences.map((item, index) => `
+
+      <div class="result-item">
+
+       <h3>Suggestion ${index + 1}</h3>
+
+       <label>Original sentence</label>
+
+       <textarea readonly>${escapeHTML(item.original)}</textarea>
+
+       <label>Suggested improvement</label>
+
+       <textarea id="suggestion${index}">${escapeHTML(item.improved)}</textarea>
+
+       <button
+        class="copy-button"
+        type="button"
+        onclick="copySuggestion(${index})"
+       >
+        Copy Improved Sentence
+       </button>
+
+      </div>
+
+     `).join("")}
+
+    </div>
+
+
+    <div class="card">
+
+     <h3>Important</h3>
+
+     <p class="muted">
+      Resume Doctor uses predefined phrase replacements.
+      It does not understand the full context of your
+      career or verify the accuracy of achievements.
+      Always review suggestions before adding them
+      to your resume.
+     </p>
+
+    </div>
+
+   `;
+
   }
 
 
-  result.innerHTML = `
+  // DISPLAY RESUME REVIEW
 
-   <div class="card">
-
-    <h2>Resume Doctor Results</h2>
-
-    <p>
-     Found ${weakSentences.length}
-     sentences containing phrases that could be improved.
-    </p>
-
-    <p class="muted">
-     Review each suggestion before using it.
-     The suggested wording may need adjustment to
-     accurately reflect your real responsibilities.
-    </p>
-
-   </div>
+  result.innerHTML = reviewHTML;
 
 
-   <div class="card">
+  // ALWAYS DISPLAY JOB RECOMMENDATIONS
 
-    <h3>Original and Improved Sentences</h3>
+  const recommendations =
+   renderJobRecommendations(text);
 
-    ${weakSentences.map((item, index) => `
-
-     <div class="result-item">
-
-      <h3>Suggestion ${index + 1}</h3>
-
-      <label>Original sentence</label>
-
-      <textarea readonly>${escapeHTML(item.original)}</textarea>
-
-      <label>Suggested improvement</label>
-
-      <textarea
-       id="suggestion${index}"
-      >${escapeHTML(item.improved)}</textarea>
-
-      <button
-       class="copy-button"
-       type="button"
-       onclick="copySuggestion(${index})"
-      >
-       Copy Improved Sentence
-      </button>
-
-     </div>
-
-    `).join("")}
-
-   </div>
+  result.appendChild(recommendations);
 
 
-   <div class="card">
+  // GA4 EVENT
 
-    <h3>Important</h3>
-
-    <p class="muted">
-     Resume Doctor uses predefined phrase replacements.
-     It does not understand the full context of your
-     career or verify the accuracy of achievements.
-     Always review suggestions before adding them
-     to your resume.
-    </p>
-
-   </div>
-
-  `;
-
-  // GA4: Successful Resume Doctor Review
   trackJobFitEvent("resume_doctor");
+
+
+  result.scrollIntoView({
+
+   behavior: "smooth",
+
+   block: "start"
+
+  });
+
 
  }
  catch(error) {
 
   result.innerHTML = `
+
    <div class="card">
 
     <h3 class="bad">Review Error</h3>
@@ -1526,12 +2170,14 @@ async function reviewResume() {
     <p>${escapeHTML(error.message)}</p>
 
    </div>
+
   `;
 
  }
  finally {
 
   btn.disabled = false;
+
   btn.textContent = "Review My Resume →";
 
  }
@@ -1539,7 +2185,9 @@ async function reviewResume() {
 }
 
 
+// ============================================
 // COPY SUGGESTION
+// ============================================
 
 function copySuggestion(index) {
 
@@ -1556,10 +2204,15 @@ function copySuggestion(index) {
  if (navigator.clipboard && window.isSecureContext) {
 
   navigator.clipboard.writeText(field.value)
+
    .then(() => alert("Suggestion copied."))
+
    .catch(() => {
+
     document.execCommand("copy");
+
     alert("Suggestion copied.");
+
    });
 
  }
@@ -1599,6 +2252,7 @@ function createPreviewSection(title, content) {
  }
 
  return `
+
   <div class="preview-section">
 
    <h2>${escapeHTML(title)}</h2>
@@ -1606,6 +2260,7 @@ function createPreviewSection(title, content) {
    <p>${escapeHTML(content)}</p>
 
   </div>
+
  `;
 
 }
@@ -1651,33 +2306,47 @@ function generateResume() {
 
 
  const contact = [
+
   email,
+
   phone,
+
   location
+
  ].filter(Boolean);
 
 
  let skillsHTML = "";
 
+
  if (skillsText) {
 
   const skillItems = skillsText
+
    .split(/[,;\n]+/)
+
    .map(item => item.trim())
+
    .filter(Boolean);
 
   skillsHTML = `
+
    <div class="preview-section">
 
     <h2>Skills</h2>
 
     <ul>
+
      ${skillItems.map(skill =>
+
       `<li>${escapeHTML(skill)}</li>`
+
      ).join("")}
+
     </ul>
 
    </div>
+
   `;
 
  }
@@ -1698,9 +2367,13 @@ function generateResume() {
    }
 
    <div class="preview-contact">
+
     ${contact.map(item =>
+
      escapeHTML(item)
+
     ).join(" | ")}
+
    </div>
 
   </div>
@@ -1745,14 +2418,18 @@ function generateResume() {
   .classList.remove("hidden");
 
 
- // GA4: Successful Resume Builder Generation
+ // GA4: RESUME BUILDER
+
  trackJobFitEvent("resume_builder");
 
 
  document.getElementById("builderOutput")
   .scrollIntoView({
+
    behavior: "smooth",
+
    block: "start"
+
   });
 
 }
@@ -1761,7 +2438,6 @@ function generateResume() {
 // ============================================
 // BUILDER BUTTONS
 // ============================================
-
 
 document
  .getElementById("generateResumeBtn")
@@ -1772,7 +2448,6 @@ document
  .getElementById("printResumeBtn")
  .addEventListener("click", function() {
 
-  // GA4: PDF Print / Save Action Initiated
   trackJobFitEvent("resume_download");
 
   window.print();
@@ -1788,8 +2463,11 @@ document
 
   document.getElementById("builderSection")
    .scrollIntoView({
+
     behavior: "smooth",
+
     block: "start"
+
    });
 
  });
@@ -1799,7 +2477,6 @@ document
 // CONNECT ORIGINAL BUTTONS
 // ============================================
 
-
 document
  .getElementById("analyzeBtn")
  .addEventListener("click", analyze);
@@ -1808,7 +2485,6 @@ document
 document
  .getElementById("doctorBtn")
  .addEventListener("click", reviewResume);
-
 
 </script>
 
